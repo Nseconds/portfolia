@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --about-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --about-hand: "Caveat Brush", cursive;
   --color-paper: #f5f3ed;
   --color-ink: #181511;
   --color-yellow: #f7c948;

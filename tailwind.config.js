@@ -34,7 +34,9 @@ export default {
       },
       fontFamily: {
         sans: ['"Space Grotesk"', 'sans-serif'],
+        clean: ['"Plus Jakarta Sans"', 'sans-serif'],
         handwriting: ['"Caveat"', '"Kalam"', 'cursive'],
+        script: ['"Kalam"', 'cursive'],
         mono: ['"Space Mono"', 'monospace'],
       },
       boxShadow: {
