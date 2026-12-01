@@ -1,58 +1,225 @@
-import React, { useState } from 'react';
-import { PROJECTS_DATA } from '../data/portfolioData';
-import { ProjectItem } from '../types/portfolio';
-import { ProjectCard } from './ProjectCard';
-import { ProjectModal } from './ProjectModal';
-import { CurvedArrow, HandDrawnStar } from './common/HandDoodles';
+import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { SquareArrowOutUpRight } from 'lucide-react';
+import { FEATURED_PROJECTS, FeaturedProject } from '../data/featuredProjects';
+import { HandDrawnCircle } from './common/HandDoodles';
+import { ChipIcon } from './featured/ChipIcon';
+import { FeaturedVisual } from './featured/FeaturedVisual';
+import './featured/featured-works.css';
+
+const ProjectCardItem: React.FC<{
+  project: FeaturedProject;
+  shouldReduceMotion: boolean | null;
+}> = ({ project, shouldReduceMotion }) => {
+  return (
+    <motion.article
+      className="fw-card"
+      style={{
+        background: `linear-gradient(135deg, ${project.tintA}, ${project.tintB})`,
+      }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
+      whileHover={
+        shouldReduceMotion
+          ? undefined
+          : {
+              x: -3,
+              y: -3,
+              boxShadow: '9px 10px 0px #1a1a1a',
+              transition: { duration: 0.18 },
+            }
+      }
+    >
+      {/* Floating Tab Straddling Top Border */}
+      <motion.div
+        className="fw-tab"
+        style={{ backgroundColor: project.tabColor }}
+        initial={shouldReduceMotion ? { rotate: -2 } : { rotate: -6, opacity: 0 }}
+        whileInView={{ rotate: -2, opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4, delay: 0.08, ease: 'easeOut' }}
+      >
+        {project.tab}
+      </motion.div>
+
+      {/* Left Edge Spark Dashes */}
+      <svg
+        className="fw-card-sparks"
+        viewBox="0 0 20 26"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 6L5 3M11 13L3 13M12 20L5 23"
+          stroke={project.sparkColor}
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+      </svg>
+
+      {/* Thin Vertical Divider (cards 2, 4, 5 only) */}
+      {project.hasDivider && <div className="fw-divider" aria-hidden="true" />}
+
+      {/* Visual Column */}
+      <div
+        className={`fw-visual ${
+          project.visual === 'whatsapp-phone' ? 'fw-visual--phone' : ''
+        }`}
+      >
+        <FeaturedVisual project={project} />
+      </div>
+
+      {/* Text Column */}
+      <div className="fw-text">
+        <div className="fw-title-row">
+          <h3 className="fw-title">
+            <span className="fw-title-hl">{project.title}</span>
+          </h3>
+          <a
+            href={project.href}
+            aria-label={`Open ${project.title} case study`}
+            className="fw-ext-link"
+          >
+            <SquareArrowOutUpRight size={26} strokeWidth={2} aria-hidden="true" />
+          </a>
+        </div>
+
+        <p className="fw-desc">{project.desc}</p>
+
+        <div className="fw-chips">
+          {project.chips.map((chip) => (
+            <span key={chip} className="fw-chip">
+              <ChipIcon name={chip} />
+              <span>{chip}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </motion.article>
+  );
+};
 
 export const FeaturedWork: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="work" className="py-20 md:py-32 px-4 md:px-8 max-w-6xl mx-auto">
-      {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 md:mb-16">
-        <div>
-          {/* Handwritten Eyebrow */}
-          <div className="flex items-center space-x-2 mb-2">
-            <span className="font-handwriting text-2xl md:text-3xl text-crayon-pink font-bold transform -rotate-2">
-              explore my work!
-            </span>
-            <CurvedArrow direction="down-right" className="w-10 h-6 text-ink/60" />
+    <section id="work">
+      <div className="fw-container">
+
+        {/* Section Header */}
+        <header className="fw-head">
+          {/* Left: Eyebrow + FEATURED WORKS Heading */}
+          <div className="fw-head-left">
+            <div className="fw-eyebrow-row">
+              <span className="fw-eyebrow">explore my work!</span>
+              <svg
+                className="fw-eyebrow-arrow"
+                viewBox="0 0 54 18"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 10 Q27 4 49 10 M43 5 L50 10 L42 14"
+                  stroke="#1a1a1a"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+
+            <div className="fw-heading-wrap">
+              <h2 className="fw-heading">
+                FEATURED{' '}
+                <span className="fw-works-wrap">
+                  <span className="fw-works-text">WORKS</span>
+                  <HandDrawnCircle className="fw-works-oval" color="#FFD60A" />
+                </span>
+              </h2>
+              <svg
+                className="fw-heading-sparks"
+                viewBox="0 0 30 30"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 17L12 10"
+                  stroke="#FFD60A"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M12 21L21 12"
+                  stroke="#FF2E7E"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M16 26L25 22"
+                  stroke="#FFD60A"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </div>
           </div>
 
-          <h2 className="font-sans text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-ink">
-            FEATURED WORKS
-          </h2>
-        </div>
+          {/* Middle: Sticky Note Card */}
+          <div className="fw-note">
+            <div className="fw-note-tape" aria-hidden="true" />
+            <p className="fw-note-text">
+              A few builds that turn AI, data, and ideas into real, usable products.
+            </p>
+            <svg
+              className="fw-note-arrow"
+              viewBox="0 0 46 46"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M6 10 C22 10, 32 18, 30 36 M23 30 L30 37 L37 29"
+                stroke="#FFD60A"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
 
-        <div className="flex items-center space-x-3">
-          <span className="font-mono text-xs uppercase tracking-widest font-bold text-ink/60 bg-paper-surface border border-ink px-3 py-1.5 rounded-sm shadow-brutal-sm">
-            4 EDITORIAL CASE STUDIES
-          </span>
-          <HandDrawnStar size={24} color="#f7c948" className="animate-spin-slow" />
+          {/* Right: Yellow CTA Button */}
+          <div className="fw-head-right">
+            <a href="#" className="fw-cta">
+              VIEW ALL PROJECTS ↗
+            </a>
+            <svg
+              className="fw-cta-sparks"
+              viewBox="0 0 26 26"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 12L10 4M11 16L19 9M14 22L23 19"
+                stroke="#1a1a1a"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+        </header>
+
+        {/* Six Stacked Project Cards */}
+        <div className="fw-list">
+          {FEATURED_PROJECTS.map((project) => (
+            <ProjectCardItem
+              key={project.id}
+              project={project}
+              shouldReduceMotion={shouldReduceMotion}
+            />
+          ))}
         </div>
       </div>
-
-      {/* Editorial Asymmetric Stack of Project Cards */}
-      <div className="space-y-10 md:space-y-16">
-        {PROJECTS_DATA.map((project, index) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            index={index}
-            onSelect={setSelectedProject}
-          />
-        ))}
-      </div>
-
-      {/* Case Study Modal */}
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-      )}
     </section>
   );
 };
