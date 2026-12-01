@@ -1,6 +1,6 @@
 import React from 'react';
-import { CurvedArrow, HandDrawnCircle } from './common/HandDoodles';
-import { PixelDinoScene } from './common/PixelDinoScene';
+import { HandDrawnCircle } from './common/HandDoodles';
+import { DinoRunner } from './about/DinoRunner';
 import {
   SparkDoodles,
   ThickYellowMarkerArrow,
@@ -33,33 +33,39 @@ export const About: React.FC = () => {
 
   return (
     <section id="about" className="overflow-visible">
-      {/* Header Composition: Upper Row (about me! + Dino Scene), Lower Row (WHAT'S UP) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-y-2 lg:gap-x-8 items-center mb-8 md:mb-12 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8">
-        {/* 1. Left Upper: about me! */}
-        <div className="order-1 lg:col-span-5 flex items-center space-x-3 pt-1">
-          <span className="font-handwriting text-2xl md:text-3xl text-crayon-pink font-bold transform -rotate-3">
-            about me!
-          </span>
-          <CurvedArrow direction="right" className="w-10 h-6 text-ink/60" />
-        </div>
-
-        {/* 2. Right Upper: Dino Game Scene */}
-        <div className="order-3 lg:order-2 lg:col-span-7 w-full flex justify-center lg:justify-end pointer-events-none sm:pointer-events-auto">
-          <PixelDinoScene className="w-full max-w-[540px]" height={135} />
-        </div>
-
-        {/* 3. Left Lower: WHAT'S UP Main Title */}
-        <div className="order-2 lg:order-3 lg:col-span-12">
-          <h2 className="font-sans text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-ink select-none">
-            WHAT'S{' '}
-            <span className="relative inline-block">
-              <span className="relative z-10">UP</span>
-              <HandDrawnCircle
-                className="absolute -top-2 sm:-top-2.5 md:-top-3 -left-3.5 sm:-left-4 md:-left-5 w-20 sm:w-24 md:w-28 h-12 sm:h-14 md:h-16 pointer-events-none z-0"
-                color="#FFE55C"
+      {/* Header Band: about me! + WHAT'S UP + Playable Dino Runner */}
+      <div className="ab-head px-4 sm:px-6 md:px-8">
+        <div className="ab-head-title">
+          <div className="ab-eyebrow-row">
+            <span className="ab-eyebrow">about me!</span>
+            <svg
+              className="ab-eyebrow-arrow"
+              viewBox="0 0 34 18"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M 2 10 Q 17 3 30 10 M 24 5 L 31 10 L 23 14"
+                stroke="#1a1a1a"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
+            </svg>
+          </div>
+
+          <h2 className="ab-heading">
+            WHAT&apos;S{' '}
+            <span className="ab-up-wrap">
+              <span className="ab-up-text">UP</span>
+              <HandDrawnCircle className="ab-up-oval" color="#FFD60A" />
             </span>
           </h2>
+        </div>
+
+        <div className="ab-scene">
+          <DinoRunner />
         </div>
       </div>
 
