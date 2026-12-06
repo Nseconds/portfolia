@@ -44,6 +44,8 @@ export const TOOLS: Tool[] = [
   { name: 'Leaflet', group: 'ml', usedIn: '11 Folium/Leaflet fleet maps', ...i(siLeaflet) },
   { name: 'Jupyter', group: 'ml', usedIn: 'Experiments & EDA', ...i(siJupyter) },
   { name: 'Streamlit', group: 'ml', usedIn: 'Attrition dashboard', ...i(siStreamlit) },
+  { name: 'Power BI', group: 'ml', usedIn: 'BI dashboards: next on my build list', mono: 'BI', hex: 'C99A06', learning: true },
+  { name: 'Tableau', group: 'ml', usedIn: 'Data storytelling: next on my build list', mono: 'TB', hex: 'E97627', learning: true },
 
   // Build & ship
   { name: 'Flask', group: 'build', usedIn: 'Tomato & house-price web apps', ...i(siFlask) },

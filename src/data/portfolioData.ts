@@ -126,3 +126,20 @@ export const SKILL_USAGE: Record<string, string> = {
   "Vercel": "Hosts this site",
   "Jupyter": "Experiments & EDA",
 };
+
+// Builder journey: real milestones, newest last.
+export const JOURNEY_DATA = [
+  { when: "2024", title: "Learning by building", body: "IBM Data Science certificate, plus hands-on projects: plant-disease vision, house prices, HR attrition." },
+  { when: "JAN 2025", title: "ML Intern, Scanntek", body: "AI video summarization combining Whisper, YOLO and NLP." },
+  { when: "MAY 2025", title: "Data Science Apprentice, Tinos", body: "Data analysis and ML workflows in a production team." },
+  { when: "JUN 2025 →", title: "AI/ML Engineer, Synosys", body: "LLM ticketing (SynoHub), fleet ML on 6.7M+ GPS records, WhatsApp & document automation." },
+  { when: "ON THE SIDE", title: "E-commerce & SaaS ventures", body: "Building and shipping my own small products to learn the business side." },
+  { when: "NEXT", title: "My own AI startup", body: "The long game: turn messy real-world operations into AI products people pay for." },
+];
+
+// What broke, and what I built because of it. All from real work.
+export const LESSONS_DATA = [
+  { broke: "A 3B local LLM kept returning broken JSON.", fixed: "Built brace-depth JSON sanitization and a Python eval harness to catch regressions before they ship." },
+  { broke: "The same customer was typed 10 different ways in messages.", fixed: "Designed multi-stage fuzzy entity resolution with candidate scoring, and asks the user when unsure." },
+  { broke: "Presence prediction hit thousands of location classes and memory limits.", fixed: "Learned high-cardinality handling, Top-5 evaluation and time-based validation instead of random splits." },
+];

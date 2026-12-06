@@ -215,13 +215,49 @@ export const FeaturedWork: React.FC = () => {
 
         {/* Six Stacked Project Cards */}
         <div className="fw-list">
-          {FEATURED_PROJECTS.map((project) => (
+          {FEATURED_PROJECTS.slice(0, 3).map((project) => (
             <ProjectCardItem
               key={project.id}
               project={project}
               shouldReduceMotion={shouldReduceMotion}
             />
           ))}
+        </div>
+
+        {/* Earlier learning projects: compact cards */}
+        <div className="mt-16">
+          <div className="font-mono text-xs font-bold uppercase tracking-widest text-ink/60 mb-5">
+            [ earlier learning projects ]
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {FEATURED_PROJECTS.slice(3).map((p) => (
+              <motion.a
+                key={p.id}
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ y: -5, rotate: -0.5 }}
+                className="group block rounded-2xl border-2 border-ink p-5 shadow-brutal-sm hover:shadow-brutal transition-shadow"
+                style={{ background: `linear-gradient(135deg, ${p.tintA}, ${p.tintB})` }}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md border border-ink" style={{ background: p.tabColor }}>
+                    {p.tab}
+                  </span>
+                  <SquareArrowOutUpRight size={18} className="text-ink/60 group-hover:text-ink" aria-hidden="true" />
+                </div>
+                <h3 className="mt-4 font-sans text-lg font-black text-ink leading-tight">{p.title}</h3>
+                <p className="mt-2 font-sans text-sm text-ink-light leading-relaxed">{p.desc}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {p.chips.map((c) => (
+                    <span key={c} className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-paper-surface border border-ink/50 rounded-full">
+                      {c}
+                    </span>
+                  ))}
+                </div>
+              </motion.a>
+            ))}
+          </div>
         </div>
       </div>
     </section>

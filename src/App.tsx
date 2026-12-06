@@ -7,6 +7,8 @@ import { About } from './components/About';
 import { Capabilities } from './components/Capabilities';
 import { FeaturedWork } from './components/FeaturedWork';
 import { Toolbox } from './components/Toolbox';
+import { Journey } from './components/Journey';
+import { VirtualFeros } from './components/VirtualFeros';
 import { GestureControl } from './components/GestureControl';
 import { Skills } from './components/Skills';
 import { Contact } from './components/Contact';
@@ -30,6 +32,7 @@ export const App: React.FC = () => {
         <About />
         <Capabilities />
         <FeaturedWork />
+        <Journey />
         <Toolbox />
         <Skills />
         <Contact />
@@ -40,6 +43,9 @@ export const App: React.FC = () => {
 
       {/* Opt-in camera hand-gesture navigation (runs fully on-device) */}
       <GestureControl />
+
+      {/* AI assistant grounded only in api/_knowledge.ts */}
+      <VirtualFeros />
     </div>
   );
 };

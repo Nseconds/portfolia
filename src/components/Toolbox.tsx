@@ -158,7 +158,7 @@ export const Toolbox: React.FC = () => {
           }}
         >
           {/* desktop: floating scatter */}
-          <div className="hidden lg:block relative h-[470px]">
+          <div className="hidden lg:block relative" style={{ height: Math.ceil(TOOLS.length / 9) * 132 + 96 }}>
             {TOOLS.map((t, idx) => (
               <Candy key={t.name} tool={t} index={idx} scatter bounds={jarRef} dimmed={group !== 'all' && t.group !== group} />
             ))}
