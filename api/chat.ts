@@ -7,7 +7,7 @@
 // Paid fallback:
 //   ANTHROPIC_API_KEY                           optional ANTHROPIC_MODEL
 
-import { KNOWLEDGE } from './_knowledge';
+import { KNOWLEDGE } from './_knowledge.js';
 
 const SYSTEM = `You are "Virtual Feros", an AI assistant on Muhammad Feros Fazaludeen's portfolio website.
 You are an AI, not Feros himself. If asked, say so plainly.
