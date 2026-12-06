@@ -6,7 +6,8 @@ import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Capabilities } from './components/Capabilities';
 import { FeaturedWork } from './components/FeaturedWork';
-import { Experiments } from './components/Experiments';
+import { Toolbox } from './components/Toolbox';
+import { GestureControl } from './components/GestureControl';
 import { Skills } from './components/Skills';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -29,13 +30,16 @@ export const App: React.FC = () => {
         <About />
         <Capabilities />
         <FeaturedWork />
-        <Experiments />
+        <Toolbox />
         <Skills />
         <Contact />
       </main>
 
       {/* Minimal Editorial Footer */}
       <Footer />
+
+      {/* Opt-in camera hand-gesture navigation (runs fully on-device) */}
+      <GestureControl />
     </div>
   );
 };

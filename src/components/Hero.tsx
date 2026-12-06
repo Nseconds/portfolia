@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Code2, Layers, Zap, Box } from 'lucide-react';
-import ferosPortrait from '../assets/images/feros_portrait.png';
+import ferosPortrait from '../assets/images/feros_portrait.webp';
 import { StickyNote } from './common/StickyNote';
 import {
   CurvedArrow,
@@ -16,7 +16,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="hero"
-      className="relative pt-20 sm:pt-24 pb-4 sm:pb-6 px-4 sm:px-6 max-w-5xl mx-auto overflow-visible"
+      className="relative pt-20 sm:pt-24 pb-4 sm:pb-6 px-4 sm:px-6 max-w-6xl mx-auto overflow-visible"
     >
       {/* 1. Sub-Header Status Row */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
@@ -61,15 +61,16 @@ export const Hero: React.FC = () => {
             {/* Left Column (~55% width) */}
             <div className="md:col-span-7 z-20 space-y-3 pb-6 md:pb-8">
               {/* Name Typography */}
+              <h1 className="sr-only">Muhammad Feros Fazaludeen, AI/ML Engineer in Kozhikode, India</h1>
               <div className="space-y-0.5 select-none">
-                <h1 className="font-sans font-black text-4xl sm:text-5xl lg:text-[3.9rem] text-ink uppercase tracking-tight leading-[0.92]">
+                <p aria-hidden="true" className="font-sans font-black text-4xl sm:text-5xl lg:text-[3.9rem] text-ink uppercase tracking-tight leading-[0.92]">
                   MUHAMMAD
-                </h1>
+                </p>
 
                 <div className="relative inline-block">
-                  <h1 className="font-sans font-black text-4xl sm:text-5xl lg:text-[3.9rem] text-ink uppercase tracking-tight leading-[0.92]">
+                  <p aria-hidden="true" className="font-sans font-black text-4xl sm:text-5xl lg:text-[3.9rem] text-ink uppercase tracking-tight leading-[0.92]">
                     FEROS
-                  </h1>
+                  </p>
                   {/* Yellow hand-drawn underline under FEROS */}
                   <div className="w-full -mt-1 sm:-mt-2 mb-1">
                     <HandDrawnUnderline color="#FFD33D" />
@@ -77,9 +78,9 @@ export const Hero: React.FC = () => {
                 </div>
 
                 <div className="flex items-center space-x-3">
-                  <h1 className="font-sans font-black text-4xl sm:text-5xl lg:text-[3.9rem] text-ink uppercase tracking-tight leading-[0.92]">
+                  <p aria-hidden="true" className="font-sans font-black text-4xl sm:text-5xl lg:text-[3.9rem] text-ink uppercase tracking-tight leading-[0.92]">
                     FAZALUDEEN
-                  </h1>
+                  </p>
                   {/* Yellow star/sparkle */}
                   <HandDrawnStar size={34} color="#FFD33D" className="animate-spin-slow" />
                 </div>

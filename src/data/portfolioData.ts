@@ -1,4 +1,4 @@
-import { ExperimentItem, SkillCategory, CapabilityItem } from '../types/portfolio';
+import { SkillCategory, CapabilityItem } from '../types/portfolio';
 
 // All content here must stay true and defensible in an interview.
 // Never add metrics, clients or tools that are not real.
@@ -34,45 +34,6 @@ export const CAPABILITIES_DATA: CapabilityItem[] = [
   }
 ];
 
-// "Lab" = what I'm building next. Status is shown honestly.
-export const EXPERIMENTS_DATA: ExperimentItem[] = [
-  {
-    id: "lab-01",
-    number: "01",
-    title: "ASK FEROS",
-    category: "RAG CHAT ASSISTANT",
-    year: "BUILDING",
-    note: "answers only from my real career data",
-    rotation: "-rotate-2"
-  },
-  {
-    id: "lab-02",
-    number: "02",
-    title: "SQL ANALYST AGENT",
-    category: "NATURAL LANGUAGE → SQL",
-    year: "PLANNED",
-    note: "ask a database in plain English",
-    rotation: "rotate-1"
-  },
-  {
-    id: "lab-03",
-    number: "03",
-    title: "FLEETSENSE",
-    category: "AGENT ON SYNTHETIC GPS DATA",
-    year: "PLANNED",
-    note: "where will vehicle 12 be at 9am?",
-    rotation: "-rotate-1"
-  },
-  {
-    id: "lab-04",
-    number: "04",
-    title: "WAITER CALL VISION",
-    category: "YOLO · RESTAURANT CCTV",
-    year: "PLANNED",
-    note: "spot tables waiting for service",
-    rotation: "rotate-2"
-  }
-];
 
 export const SKILLS_DATA: SkillCategory[] = [
   {
@@ -136,4 +97,32 @@ export const CONTACT_DATA = {
     { name: "GITHUB", url: "https://github.com/Nseconds" },
     { name: "LINKEDIN", url: "https://www.linkedin.com/in/mhd-feros" }
   ]
+};
+
+// Where each skill was used, shown when a visitor hovers or taps a skill.
+export const SKILL_USAGE: Record<string, string> = {
+  "LLM Integration": "SynoHub: Ollama via OpenAI-compatible APIs",
+  "Ollama · Qwen2.5": "Local Qwen2.5-3B-Instruct powering SynoHub",
+  "Structured JSON Extraction": "Customer, plate, description, quantity, assignee",
+  "Intent Classification": "Create/update ticket, missing info, greeting",
+  "RAG": "RAG chatbot for domain Q&A",
+  "LLM Evaluation": "Python eval harness for extraction scenarios",
+  "scikit-learn": "DBSCAN hubs, attrition model",
+  "XGBoost · LightGBM": "Multi-class vehicle-presence models, Top-1/Top-5",
+  "DBSCAN Clustering": "Stopping hubs from GPS lat/long",
+  "Feature Engineering": "Hour, weekday, dwell time, visits, stays",
+  "TensorFlow (MobileNetV2)": "11-class tomato-leaf disease classifier",
+  "Geospatial Analytics": "11 Folium/Leaflet maps over UAE fleet data",
+  "Python": "Every ML project + eval harness",
+  "SQL · MySQL": "Fuzzy entity resolution, 6.7M+ GPS records",
+  "pandas · NumPy": "Fleet ETL & feature pipeline",
+  "ETL Pipelines": "Traccar GPS: extract, clean, dedupe, round",
+  "Flask": "Tomato & house-price apps",
+  "Node.js / Express · WebSockets": "SynoHub REST APIs + real-time sync",
+  "HTML · CSS": "Web foundations",
+  "React · TypeScript (learning)": "SynoHub dashboard, this portfolio",
+  "Tailwind CSS": "This portfolio",
+  "Git & GitHub": "github.com/Nseconds",
+  "Vercel": "Hosts this site",
+  "Jupyter": "Experiments & EDA",
 };

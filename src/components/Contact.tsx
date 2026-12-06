@@ -90,7 +90,8 @@ export const Contact: React.FC = () => {
               <TapeStrip color="mint" position="top-right" rotation="rotate-12" />
               <div className="w-36 h-36 mx-auto bg-paper-dark border border-ink/40 rounded-sm overflow-hidden flex items-center justify-center">
                 <img
-                  src="/assets/images/feros_portrait.png"
+                  src="/assets/images/feros_portrait.webp"
+                  loading="lazy"
                   alt="Muhammad Feros Fazaludeen"
                   className="w-full h-full object-cover"
                 />

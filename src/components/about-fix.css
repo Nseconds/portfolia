@@ -9,7 +9,7 @@
   grid-template-columns: auto 1fr;
   align-items: end;
   column-gap: 0;
-  max-width: 1400px;
+  max-width: 1240px;
   margin-inline: auto;
   margin-bottom: calc(var(--ab-F) * 0.79);
 }
@@ -144,10 +144,10 @@
 
 #about .ab-grid {
   display: grid;
-  grid-template-columns: 54fr 44fr;
-  column-gap: 3%;
+  grid-template-columns: 52fr 46fr;
+  column-gap: 4%;
   align-items: start;
-  max-width: 1400px;
+  max-width: 1240px;
   margin-inline: auto;
 }
 
@@ -271,7 +271,7 @@
   display: flex;
   flex-direction: column;
   gap: 28px;
-  padding-right: 48px;
+  padding-right: 64px;
   align-items: stretch;
 }
 
@@ -378,7 +378,8 @@
   flex-wrap: nowrap;
   gap: 14px;
   margin-left: -34px;
-  margin-right: -60px;
+  margin-right: 0;
+  flex-wrap: wrap;
   width: auto;
   max-width: none;
   position: relative;
@@ -401,7 +402,7 @@
 
 #about .ab-building-chips {
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: repeat(auto-fill, minmax(190px, max-content));
   gap: 10px 12px;
   align-items: center;
   flex: 1 1 auto;

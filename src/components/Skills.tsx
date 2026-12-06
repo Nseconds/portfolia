@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { SKILLS_DATA } from '../data/portfolioData';
-import { TapeStrip } from './common/TapeStrip';
+import { SKILLS_DATA, SKILL_USAGE } from '../data/portfolioData';
 
 export const Skills: React.FC = () => {
   return (
@@ -17,7 +16,7 @@ export const Skills: React.FC = () => {
           </h2>
         </div>
         <div className="font-mono text-xs text-ink/60">
-          // ONLY SKILLS BACKED BY REAL PROJECTS.
+          // HOVER OR TAP A SKILL TO SEE WHERE I USED IT.
         </div>
       </div>
 
@@ -28,13 +27,6 @@ export const Skills: React.FC = () => {
             key={cat.categoryName}
             className="relative p-6 sm:p-8 bg-paper-surface border-2 border-ink rounded-sm shadow-brutal"
           >
-            {/* Washi Tape */}
-            <TapeStrip
-              color={idx === 0 ? 'yellow' : idx === 1 ? 'mint' : idx === 2 ? 'pink' : 'cyan'}
-              position="top-right"
-              rotation={idx % 2 === 0 ? 'rotate-3' : '-rotate-3'}
-              label={`GRP_0${idx + 1}`}
-            />
 
             {/* Category Title */}
             <div className="mb-6 pb-3 border-b border-ink/15">
@@ -48,14 +40,26 @@ export const Skills: React.FC = () => {
 
             {/* Skills Pills / Tags */}
             <div className="flex flex-wrap gap-2.5">
-              {cat.skills.map((skill) => (
-                <motion.span
+              {cat.skills.map((skill, sIdx) => (
+                <motion.button
+                  type="button"
                   key={skill}
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  className={`px-3.5 py-1.5 rounded-sm border-2 font-mono text-xs font-bold uppercase tracking-wider text-ink shadow-brutal-sm cursor-default select-none ${cat.accentColor}`}
+                  initial={{ opacity: 0, scale: 0.6, y: 10 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 18, delay: sIdx * 0.06 }}
+                  whileHover={{ scale: 1.08, y: -3, rotate: sIdx % 2 ? 1.5 : -1.5 }}
+                  whileTap={{ scale: 0.95 }}
+                  className={`group relative px-3.5 py-1.5 rounded-sm border-2 font-mono text-xs font-bold uppercase tracking-wider text-ink shadow-brutal-sm select-none focus:outline-none focus-visible:ring-4 focus-visible:ring-crayon-yellow ${cat.accentColor}`}
                 >
                   {skill}
-                </motion.span>
+                  {SKILL_USAGE[skill] && (
+                    <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+8px)] w-52 bg-ink text-paper-surface rounded-sm px-3 py-2 normal-case tracking-normal font-sans text-xs font-medium leading-snug text-left shadow-brutal-sm opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 group-focus:opacity-100 group-focus:scale-100 group-focus:translate-y-0 transition-all duration-200 z-30">
+                      <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-crayon-yellow">used in</span>
+                      {SKILL_USAGE[skill]}
+                    </span>
+                  )}
+                </motion.button>
               ))}
             </div>
 

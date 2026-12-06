@@ -42,11 +42,11 @@ export const SynoHubLaptop: React.FC = () => {
           {/* Main Area */}
           <div className="fw-v-syno-main">
             <div className="fw-v-syno-prompt">
-              Ask your business data
+              Service message
               <br />
-              in natural language
+              → logged ticket
             </div>
-            <div className="fw-v-syno-input">e.g. Show total sales by month</div>
+            <div className="fw-v-syno-input">"GPS not working, plate D 45xx"</div>
             <div className="fw-v-syno-bars" aria-hidden="true">
               {bars.map((h, i) => (
                 <div

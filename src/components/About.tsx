@@ -16,7 +16,7 @@ import {
   FilledWhatsAppIcon,
   FilledDocumentIcon,
 } from './about/AboutDoodles';
-import workspaceSetup from '../assets/workspace-setup.png';
+import workspaceSetup from '../assets/workspace-setup.webp';
 import './about-fix.css';
 
 export const About: React.FC = () => {
