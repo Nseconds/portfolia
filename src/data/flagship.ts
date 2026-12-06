@@ -1,0 +1,99 @@
+// Flagship AI projects. status: 'live' = working on this site now,
+// 'soon' = being built; the demo goes live here when it ships.
+export type DemoKind = 'chat' | 'vision' | 'jobs' | 'youtube' | 'instagram' | 'map' | 'sql' | 'bench';
+
+export interface Flagship {
+  id: string;
+  title: string;
+  tagline: string;
+  body: string;
+  stack: string[];
+  demo: DemoKind;
+  status: 'live' | 'soon';
+  tint: string;
+  cta?: { label: string; action: string };
+}
+
+export const FLAGSHIP: Flagship[] = [
+  {
+    id: 'virtual-feros',
+    title: 'Virtual Feros',
+    tagline: 'An AI version of me that recruiters can interview',
+    body: 'Answers only from my real profile, checks role fit against any job description, and says honestly when I am not the right fit.',
+    stack: ['RAG', 'Gemini', 'Groq', 'Vercel Functions'],
+    demo: 'chat',
+    status: 'live',
+    tint: '#FFF4D6',
+    cta: { label: 'Try it now', action: 'chat' },
+  },
+  {
+    id: 'job-finder',
+    title: 'Job-Finder Agent',
+    tagline: 'Upload a resume, get matched jobs with reasons',
+    body: 'Extracts skills from a resume, pulls live jobs from open job APIs, scores each match, and shows the missing skills to learn.',
+    stack: ['LLM', 'Embeddings', 'Adzuna API', 'FastAPI'],
+    demo: 'jobs',
+    status: 'soon',
+    tint: '#E4EEFB',
+  },
+  {
+    id: 'waiter-vision',
+    title: 'Waiter Call Vision',
+    tagline: 'CCTV spots tables waiting for service',
+    body: 'YOLO pose detection finds raised hands and long waits per table, then lights up a kitchen screen so no one needs a phone.',
+    stack: ['YOLO', 'Pose', 'OpenCV', 'Tracking'],
+    demo: 'vision',
+    status: 'soon',
+    tint: '#E3F5DC',
+  },
+  {
+    id: 'youtube-agent',
+    title: 'Trend-to-Shorts Agent',
+    tagline: 'Gaming news Shorts, from trend to upload',
+    body: 'Finds trending gaming topics (like GTA 6), writes an original script, generates visuals and voice-over, edits a Short and uploads after approval.',
+    stack: ['YouTube API', 'LLM', 'TTS', 'FFmpeg'],
+    demo: 'youtube',
+    status: 'soon',
+    tint: '#FDE6EC',
+  },
+  {
+    id: 'instagram-agent',
+    title: 'Instagram Content Agent',
+    tagline: 'Trend research to published Reels',
+    body: 'Researches trends, drafts and edits Reels with AI, publishes through the official Instagram API and learns from each post’s performance.',
+    stack: ['Instagram API', 'LLM', 'AI video', 'n8n'],
+    demo: 'instagram',
+    status: 'soon',
+    tint: '#EEE7FB',
+  },
+  {
+    id: 'fleetsense',
+    title: 'FleetSense MCP',
+    tagline: '“Where will vehicle 12 be at 9am?”',
+    body: 'An MCP server over synthetic GPS data: any AI assistant can ask about stopping hubs and predicted vehicle presence.',
+    stack: ['MCP', 'LightGBM', 'DBSCAN', 'Leaflet'],
+    demo: 'map',
+    status: 'soon',
+    tint: '#E4EEFB',
+  },
+  {
+    id: 'sql-agent',
+    title: 'SQL Analyst Agent',
+    tagline: 'Ask a database in plain English',
+    body: 'Plans, writes and self-corrects read-only SQL with guardrails, then explains the answer with a chart.',
+    stack: ['LangGraph', 'PostgreSQL', 'FastAPI'],
+    demo: 'sql',
+    status: 'soon',
+    tint: '#FFF4D6',
+  },
+  {
+    id: 'bench',
+    title: 'Manglish Extraction Benchmark',
+    tagline: 'Which small LLM reads messy messages best?',
+    body: 'An open dataset of code-mixed English, Malayalam and Arabic business messages, with a leaderboard of local LLMs on structured extraction.',
+    stack: ['Ollama', 'Evals', 'Hugging Face', 'Python'],
+    demo: 'bench',
+    status: 'soon',
+    tint: '#E3F5DC',
+  },
+];

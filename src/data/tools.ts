@@ -4,6 +4,7 @@ import {
   siTailwindcss, siVite, siGit, siGithub, siVercel, siOllama, siJupyter,
   siHuggingface, siClaude, siGooglegemini, siWhatsapp, siLeaflet,
   siN8n, siLangchain, siDocker, siSupabase, siFastapi, siPostgresql,
+  siGooglecloud, siKubernetes, siGithubactions, siMlflow,
 } from 'simple-icons';
 
 // Only tools Feros has really used. Each one says where, so an interviewer
@@ -66,6 +67,11 @@ export const TOOLS: Tool[] = [
   { name: 'FastAPI', group: 'build', usedIn: 'Python APIs for agent demos: on my build list', learning: true, ...i(siFastapi) },
   { name: 'PostgreSQL', group: 'build', usedIn: 'SQL agent demo: on my build list', learning: true, ...i(siPostgresql) },
   { name: 'Docker', group: 'build', usedIn: 'Packaging AI services: on my build list', learning: true, ...i(siDocker) },
+  { name: 'AWS', group: 'build', usedIn: 'Cloud deployment of AI services: on my build list', learning: true, mono: 'AWS', hex: 'E68A00' },
+  { name: 'Google Cloud', group: 'build', usedIn: 'Cloud AI & hosting: on my build list', learning: true, ...i(siGooglecloud) },
+  { name: 'Kubernetes', group: 'build', usedIn: 'Scaling containers: on my build list', learning: true, ...i(siKubernetes) },
+  { name: 'GitHub Actions', group: 'build', usedIn: 'CI/CD for every project: on my build list', learning: true, ...i(siGithubactions) },
+  { name: 'MLflow', group: 'ml', usedIn: 'Experiment tracking & MLOps: on my build list', learning: true, ...i(siMlflow) },
 ];
 
 export const TOOL_GROUPS: { id: 'all' | ToolGroup; label: string }[] = [

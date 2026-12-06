@@ -77,7 +77,7 @@ export const SKILLS_DATA: SkillCategory[] = [
     accentColor: "border-crayon-cyan bg-crayon-cyan/20",
     skills: [
       "HTML · CSS",
-      "React · TypeScript (learning)",
+      "React · TypeScript",
       "Tailwind CSS",
       "Git & GitHub",
       "Vercel",
@@ -120,7 +120,7 @@ export const SKILL_USAGE: Record<string, string> = {
   "Flask": "Tomato & house-price apps",
   "Node.js / Express · WebSockets": "SynoHub REST APIs + real-time sync",
   "HTML · CSS": "Web foundations",
-  "React · TypeScript (learning)": "SynoHub dashboard, this portfolio",
+  "React · TypeScript": "SynoHub dashboard, this portfolio",
   "Tailwind CSS": "This portfolio",
   "Git & GitHub": "github.com/Nseconds",
   "Vercel": "Hosts this site",

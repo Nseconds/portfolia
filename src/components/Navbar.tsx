@@ -9,17 +9,25 @@ export const Navbar: React.FC = () => {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
+    const ids = ['about', 'work', 'flagship', 'journey', 'tools', 'contact'];
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+      // highlight the section currently under the navbar
+      let current = 'home';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 120) current = id;
+      }
+      setActiveSection(current);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { label: 'HOME', href: '#hero', id: 'home' },
     { label: 'ABOUT', href: '#about', id: 'about' },
     { label: 'WORK', href: '#work', id: 'work' },
+    { label: 'PROJECTS', href: '#flagship', id: 'flagship' },
     { label: 'JOURNEY', href: '#journey', id: 'journey' },
     { label: 'TOOLS', href: '#tools', id: 'tools' },
     { label: 'CONTACT', href: '#contact', id: 'contact' },
@@ -38,16 +46,16 @@ export const Navbar: React.FC = () => {
           >
             <span className="w-2.5 h-2.5 rounded-full bg-crayon-pink border border-ink"></span>
             <span className="font-mono text-xs sm:text-sm font-bold tracking-wider text-ink uppercase">
-              MUHAMMAD FEROS
+              <span className="sm:hidden lg:inline">MUHAMMAD </span>FEROS
             </span>
-            <span className="hidden sm:inline font-handwriting text-xs text-ink/60 -rotate-2">
+            <span className="hidden xl:inline font-handwriting text-xs text-ink/60 -rotate-2">
               (portfolio)
             </span>
           </motion.a>
 
           {/* Center: Desktop Navigation Bar with Highlighted Active Pill */}
           <nav
-            className={`hidden md:flex items-center space-x-1 p-1 rounded-full border-2 border-ink bg-paper-surface/95 backdrop-blur-sm transition-all duration-300 ${
+            className={`hidden sm:flex items-center space-x-0.5 lg:space-x-1 p-1 rounded-full border-2 border-ink bg-paper-surface/95 backdrop-blur-sm transition-all duration-300 ${
               isScrolled ? 'shadow-brutal' : 'shadow-brutal-sm'
             }`}
           >
@@ -58,7 +66,7 @@ export const Navbar: React.FC = () => {
                   key={link.label}
                   href={link.href}
                   onClick={() => setActiveSection(link.id)}
-                  className={`relative px-3.5 py-1 font-mono text-xs font-bold tracking-widest transition-all rounded-full ${
+                  className={`relative px-2 md:px-2.5 lg:px-3.5 py-1 font-mono text-[10px] md:text-[11px] lg:text-xs font-bold tracking-wider lg:tracking-widest transition-all rounded-full ${
                     isActive
                       ? 'bg-crayon-yellow text-ink shadow-brutal-sm'
                       : 'text-ink/80 hover:text-ink hover:bg-paper'
@@ -78,13 +86,14 @@ export const Navbar: React.FC = () => {
 
             <motion.a
               href="#contact"
+              aria-label="Let's talk"
               data-cursor="open"
               whileHover={{ scale: 1.04, rotate: 1 }}
               whileTap={{ scale: 0.96 }}
-              className="hidden sm:flex items-center space-x-1.5 bg-crayon-yellow border-2 border-ink px-3.5 py-1.5 rounded-sm shadow-brutal-sm hover:shadow-brutal transition-shadow"
+              className="hidden sm:flex items-center space-x-1.5 bg-crayon-yellow border-2 border-ink px-2.5 lg:px-3.5 py-1.5 rounded-sm shadow-brutal-sm hover:shadow-brutal transition-shadow"
             >
               <Sparkles className="w-3.5 h-3.5 text-ink" />
-              <span className="font-mono text-xs font-bold tracking-wider text-ink uppercase">
+              <span className="hidden lg:inline font-mono text-xs font-bold tracking-wider text-ink uppercase">
                 LET'S TALK
               </span>
               <ArrowUpRight className="w-3.5 h-3.5 text-ink" />
@@ -94,7 +103,7 @@ export const Navbar: React.FC = () => {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle navigation menu"
-              className="md:hidden p-1.5 rounded-sm bg-paper-surface border-2 border-ink shadow-brutal-sm focus:outline-none"
+              className="sm:hidden p-1.5 rounded-sm bg-paper-surface border-2 border-ink shadow-brutal-sm focus:outline-none"
             >
               {mobileMenuOpen ? <X className="w-5 h-5 text-ink" /> : <Menu className="w-5 h-5 text-ink" />}
             </button>
@@ -110,7 +119,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-3 top-16 z-50 md:hidden bg-paper-surface border-2 border-ink p-5 rounded-sm shadow-brutal-lg"
+            className="fixed inset-x-3 top-16 z-50 sm:hidden bg-paper-surface border-2 border-ink p-5 rounded-sm shadow-brutal-lg"
           >
             <div className="flex flex-col space-y-3 font-mono text-sm font-bold tracking-widest">
               {navLinks.map((link) => (

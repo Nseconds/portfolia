@@ -33,7 +33,7 @@ export const SKILL_ICONS: Record<string, { brand?: Brand; lucide?: LucideIcon }>
   Flask: brand(siFlask),
   'Node.js / Express · WebSockets': brand(siNodedotjs),
   'HTML · CSS': brand(siHtml5),
-  'React · TypeScript (learning)': brand(siReact),
+  'React · TypeScript': brand(siReact),
   'Tailwind CSS': brand(siTailwindcss),
   'Git & GitHub': brand(siGithub),
   Vercel: brand(siVercel),

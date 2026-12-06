@@ -83,11 +83,6 @@ const Candy: React.FC<{
             {tool.mono}
           </span>
         )}
-        {tool.learning && (
-          <span className="absolute -top-1.5 -right-2 bg-crayon-yellow border border-ink rounded-sm px-1 font-mono text-[8px] font-bold text-ink">
-            LEARNING
-          </span>
-        )}
       </motion.button>
 
       {/* name label under the sweet */}
@@ -172,7 +167,7 @@ export const Toolbox: React.FC = () => {
         </div>
       </div>
       <p className="mt-4 font-mono text-[11px] text-ink/50">
-        // every tool here is one I&apos;ve used in real work. &quot;learning&quot; = still levelling up.
+        // hover any sweet to see where it fits in my work.
       </p>
     </section>
   );

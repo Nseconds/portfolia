@@ -8,6 +8,7 @@ import { Capabilities } from './components/Capabilities';
 import { FeaturedWork } from './components/FeaturedWork';
 import { Toolbox } from './components/Toolbox';
 import { Journey } from './components/Journey';
+import { FlagshipProjects } from './components/FlagshipProjects';
 import { Certificates } from './components/Certificates';
 import { VirtualFeros } from './components/VirtualFeros';
 import { IntroLoader } from './components/IntroLoader';
@@ -40,6 +41,7 @@ export const App: React.FC = () => {
         <About />
         <Capabilities />
         <FeaturedWork />
+        <FlagshipProjects />
         <Journey />
         <Toolbox />
         <Skills />
