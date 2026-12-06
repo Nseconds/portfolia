@@ -24,8 +24,20 @@ export interface Job {
   source: string;
 }
 
-const strip = (html = '') =>
-  html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ').trim();
+const decode = (t: string) =>
+  t
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&rsquo;|&lsquo;/g, "'")
+    .replace(/&nbsp;/g, ' ').replace(/&ndash;|&mdash;/g, '-').replace(/&amp;/g, '&');
+// decode first (some feeds double-encode their HTML), then drop tags
+const strip = (html = '') => decode(decode(html)).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+
+// Skip postings that are not in English (several EU boards post in German/French/Dutch).
+const NON_EN = /\b(und|der|die|das|wir|sie|mit|für|nous|vous|avec|pour|les|une|des|wij|zijn|voor|het)\b/gi;
+const EN = /\b(the|and|you|with|for|our|will|are|your|we)\b/gi;
+const isEnglish = (t: string) => (t.match(EN)?.length ?? 0) >= 1.5 * (t.match(NON_EN)?.length ?? 0);
+
+// Generic words that say nothing about the field.
+const GENERIC = new Set(['engineer', 'developer', 'senior', 'junior', 'lead', 'staff', 'principal', 'sr', 'jr', 'the', 'and', 'of', 'for', 'intern', 'specialist']);
 
 const withTimeout = async (url: string, init: RequestInit = {}, ms = 8000) => {
   const ctrl = new AbortController();
@@ -59,7 +71,8 @@ async function arbeitnow(q: string): Promise<Job[]> {
   const r = await withTimeout('https://www.arbeitnow.com/api/job-board-api');
   if (!r.ok) throw new Error(`arbeitnow ${r.status}`);
   const d = await r.json();
-  const words = q.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
+  const words = q.toLowerCase().split(/\s+/).filter((w) => w.length > 1 && !GENERIC.has(w));
+  if (!words.length) words.push(q.toLowerCase());
   return (d.data ?? [])
     .filter((j: any) => {
       const t = `${j.title} ${(j.tags || []).join(' ')}`.toLowerCase();
@@ -155,7 +168,6 @@ const ROLE_SYNONYMS: string[][] = [
   ['ai', 'ml', 'machine learning', 'artificial intelligence', 'llm', 'genai', 'generative ai', 'applied scientist'],
   ['data scientist', 'data science', 'ml scientist'],
   ['data analyst', 'analytics', 'bi analyst', 'business intelligence'],
-  ['engineer', 'developer', 'programmer'],
   ['mlops', 'ml platform', 'ml infrastructure'],
 ];
 
@@ -171,9 +183,11 @@ function titleScore(role: string, title: string) {
       if (group.some((w) => new RegExp(`\\b${w}\\b`).test(t))) hits++;
     }
   }
-  const words = r.split(/\s+/).filter((w) => w.length > 2);
-  const wordHits = words.filter((w) => t.includes(w)).length / Math.max(words.length, 1);
-  return Math.max(groups ? hits / groups : 0, wordHits);
+  const words = r.split(/\s+/).filter((w) => w.length > 1 && !GENERIC.has(w));
+  const wordHits = words.length ? words.filter((w) => new RegExp(`\\b${w}\\b`).test(t)).length / words.length : 0;
+  const domain = Math.max(groups ? hits / groups : 0, wordHits);
+  const generic = /engineer|developer|scientist|analyst/.test(r) && /engineer|developer|scientist|analyst/.test(t) ? 1 : 0;
+  return 0.85 * domain + 0.15 * generic;
 }
 
 function recency(posted?: string) {
@@ -188,7 +202,8 @@ export function scoreJob(job: Job, role: string, skills: string[]) {
   const needed = findSkills(`${job.title} ${job.description}`);
   const matched = needed.filter((s) => have.has(s.toLowerCase()));
   const missing = needed.filter((s) => !have.has(s.toLowerCase()));
-  const skillFit = needed.length ? matched.length / Math.min(needed.length, 10) : 0.3;
+  // at least 4 in the denominator, so matching 1 of 1 detected skill is not a 'perfect' fit
+  const skillFit = needed.length ? matched.length / Math.min(Math.max(needed.length, 4), 10) : 0.15;
   const score = Math.round(100 * (0.55 * Math.min(skillFit, 1) + 0.35 * titleScore(role, job.title) + 0.1 * recency(job.posted)));
   return { score: Math.min(score, 99), matched, missing: missing.slice(0, 8) };
 }
@@ -244,7 +259,7 @@ export default async function handler(req: any, res: any) {
   }
 
   const results = entry.jobs
-    .filter((j) => locationOk(j, location))
+    .filter((j) => locationOk(j, location) && isEnglish(`${j.title} ${j.description}`))
     .map((j) => ({ ...j, description: j.description.slice(0, 600), ...scoreJob(j, role, skills) }))
     .sort((a, b) => b.score - a.score)
     .slice(0, 40);
