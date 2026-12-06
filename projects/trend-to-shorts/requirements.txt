@@ -1,0 +1,7 @@
+requests>=2.31
+Pillow>=10
+# optional voice (pick one): gTTS (free, online) or piper-tts (free, offline, better)
+gTTS>=2.5
+# optional upload
+google-api-python-client>=2.120
+google-auth-oauthlib>=1.2

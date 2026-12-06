@@ -4,6 +4,7 @@ export default {
     "./index.html",
     "./jobs/index.html",
     "./waiter/index.html",
+    "./shorts/index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
