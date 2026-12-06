@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { motion, useReducedMotion, MotionStyle } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { TOOLS, TOOL_GROUPS, Tool, ToolGroup } from '../data/tools';
 import { TapeStrip } from './common/TapeStrip';
 import { HandDrawnStar } from './common/HandDoodles';
@@ -32,7 +32,9 @@ const Candy: React.FC<{
   const cols = 9;
   const col = index % cols;
   const row = Math.floor(index / cols);
-  const style: MotionStyle = scatter
+  // Position lives on a plain wrapper div (not on the motion element), so it
+  // never gets frozen at 0,0 when the page is resized from small to large.
+  const style: React.CSSProperties = scatter
     ? {
         position: 'absolute',
         left: `calc(${((col + 0.5) / cols) * 100}% - 34px + ${(rand(index) - 0.5) * 36}px)`,
@@ -41,9 +43,9 @@ const Candy: React.FC<{
     : {};
 
   return (
+    <div style={{ ...style, zIndex: open ? 60 : 10 }} className={scatter ? '' : 'relative'}>
     <motion.div
-      style={{ ...style, zIndex: open ? 60 : 10 }}
-      className={`group ${scatter ? '' : 'relative'}`}
+      className="group relative"
       drag={scatter && !reduce}
       dragConstraints={bounds}
       dragElastic={0.35}
@@ -102,11 +104,25 @@ const Candy: React.FC<{
         </motion.div>
       )}
     </motion.div>
+    </div>
   );
+};
+
+const useIsWide = () => {
+  const query = '(min-width: 1024px)';
+  const [wide, setWide] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const on = () => setWide(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return wide;
 };
 
 export const Toolbox: React.FC = () => {
   const [group, setGroup] = useState<'all' | ToolGroup>('all');
+  const wide = useIsWide();
   const jarRef = useRef<HTMLDivElement>(null);
 
   return (
@@ -153,17 +169,21 @@ export const Toolbox: React.FC = () => {
           }}
         >
           {/* desktop: floating scatter */}
-          <div className="hidden lg:block relative" style={{ height: Math.ceil(TOOLS.length / 9) * 132 + 96 }}>
+          {wide && (
+          <div data-jar="scatter" className="relative" style={{ height: Math.ceil(TOOLS.length / 9) * 132 + 96 }}>
             {TOOLS.map((t, idx) => (
               <Candy key={t.name} tool={t} index={idx} scatter bounds={jarRef} dimmed={group !== 'all' && t.group !== group} />
             ))}
           </div>
+          )}
           {/* tablet / phone: tidy grid */}
-          <div className="lg:hidden grid grid-cols-4 sm:grid-cols-6 gap-x-2 gap-y-6 p-4 sm:p-6 pt-10 justify-items-center">
+          {!wide && (
+          <div className="grid grid-cols-4 sm:grid-cols-6 gap-x-2 gap-y-6 p-4 sm:p-6 pt-10 justify-items-center">
             {TOOLS.filter((t) => group === 'all' || t.group === group).map((t, idx) => (
               <Candy key={t.name} tool={t} index={idx} scatter={false} bounds={jarRef} dimmed={false} />
             ))}
           </div>
+          )}
         </div>
       </div>
       <p className="mt-4 font-mono text-[11px] text-ink/50">
