@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { CursorGridBackground } from './components/common/CursorGridBackground';
 import { CustomCursor } from './components/common/CustomCursor';
 import { Navbar } from './components/Navbar';
@@ -10,14 +10,21 @@ import { Toolbox } from './components/Toolbox';
 import { Journey } from './components/Journey';
 import { Certificates } from './components/Certificates';
 import { VirtualFeros } from './components/VirtualFeros';
+import { IntroLoader } from './components/IntroLoader';
+import { WelcomeTour } from './components/WelcomeTour';
 import { GestureControl } from './components/GestureControl';
 import { Skills } from './components/Skills';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
 export const App: React.FC = () => {
+  const [introDone, setIntroDone] = useState(false);
   return (
     <div className="relative min-h-screen overflow-x-hidden">
+      {/* First-impression boot screen (once per session) */}
+      <IntroLoader onDone={() => setIntroDone(true)} />
+      <WelcomeTour ready={introDone} />
+
       {/* Interactive Cursor-Reactive Full-Page Background Grid */}
       <CursorGridBackground />
 

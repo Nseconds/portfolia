@@ -105,6 +105,7 @@ export const GestureControl: React.FC = () => {
       {status !== 'on' && (
         <motion.button
           type="button"
+          data-gesture-launcher
           onClick={() => setStatus('asking')}
           whileHover={{ scale: 1.05, y: -2 }}
           whileTap={{ scale: 0.95 }}

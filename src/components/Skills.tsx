@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SKILLS_DATA, SKILL_USAGE } from '../data/portfolioData';
+import { SkillIcon, CATEGORY_ICONS } from '../data/skillIcons';
 
 export const Skills: React.FC = () => {
   return (
@@ -29,13 +30,26 @@ export const Skills: React.FC = () => {
           >
 
             {/* Category Title */}
-            <div className="mb-6 pb-3 border-b border-ink/15">
-              <span className="font-mono text-xs uppercase font-bold text-ink/60 tracking-wider">
-                CATEGORY 0{idx + 1} //
-              </span>
-              <h3 className="font-sans text-2xl font-black uppercase text-ink mt-0.5">
-                {cat.categoryName}
-              </h3>
+            <div className="mb-6 pb-3 border-b border-ink/15 flex items-center gap-4">
+              {(() => {
+                const CatIcon = CATEGORY_ICONS[idx % CATEGORY_ICONS.length];
+                return (
+                  <motion.div
+                    whileHover={{ rotate: -10, scale: 1.1 }}
+                    className={`shrink-0 w-14 h-14 rounded-xl border-2 border-ink shadow-brutal-sm flex items-center justify-center ${cat.accentColor}`}
+                  >
+                    <CatIcon className="w-7 h-7 text-ink" aria-hidden="true" />
+                  </motion.div>
+                );
+              })()}
+              <div>
+                <span className="font-mono text-xs uppercase font-bold text-ink/60 tracking-wider">
+                  {cat.skills.length} SKILLS //
+                </span>
+                <h3 className="font-sans text-2xl font-black uppercase text-ink mt-0.5">
+                  {cat.categoryName}
+                </h3>
+              </div>
             </div>
 
             {/* Skills Pills / Tags */}
@@ -52,7 +66,10 @@ export const Skills: React.FC = () => {
                   whileTap={{ scale: 0.95 }}
                   className={`group relative px-3.5 py-1.5 rounded-sm border-2 font-mono text-xs font-bold uppercase tracking-wider text-ink shadow-brutal-sm select-none focus:outline-none focus-visible:ring-4 focus-visible:ring-crayon-yellow ${cat.accentColor}`}
                 >
-                  {skill}
+                  <span className="inline-flex items-center gap-1.5">
+                    <SkillIcon name={skill} className="w-4 h-4 shrink-0" />
+                    {skill}
+                  </span>
                   {SKILL_USAGE[skill] && (
                     <span className="pointer-events-none absolute left-0 sm:left-1/2 sm:-translate-x-1/2 bottom-[calc(100%+8px)] w-52 max-w-[70vw] bg-ink text-paper-surface rounded-sm px-3 py-2 normal-case tracking-normal font-sans text-xs font-medium leading-snug text-left shadow-brutal-sm opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 group-focus:opacity-100 group-focus:scale-100 group-focus:translate-y-0 transition-all duration-200 z-30">
                       <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-crayon-yellow">used in</span>
