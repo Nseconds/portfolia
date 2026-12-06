@@ -1,0 +1,13 @@
+# Every package the code imports (the old file listed only 5 of them). Python 3.10-3.12.
+flask>=3.0
+werkzeug>=3.0
+opencv-python>=4.9
+numpy>=1.26
+torch>=2.2
+torchvision>=0.17
+openai-whisper>=20240930
+transformers>=4.40
+ultralytics>=8.2
+spacy>=3.7
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+# also needs ffmpeg installed on the system (Whisper uses it)
