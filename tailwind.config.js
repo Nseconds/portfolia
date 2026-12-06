@@ -3,6 +3,7 @@ export default {
   content: [
     "./index.html",
     "./jobs/index.html",
+    "./waiter/index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {

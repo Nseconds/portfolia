@@ -14,6 +14,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, 'index.html'),
         jobs: path.resolve(__dirname, 'jobs/index.html'),
+        waiter: path.resolve(__dirname, 'waiter/index.html'),
       },
     },
   },
