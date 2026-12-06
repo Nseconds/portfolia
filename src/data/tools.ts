@@ -3,6 +3,7 @@ import {
   siPytorch, siFlask, siStreamlit, siNodedotjs, siExpress, siReact, siTypescript,
   siTailwindcss, siVite, siGit, siGithub, siVercel, siOllama, siJupyter,
   siHuggingface, siClaude, siGooglegemini, siWhatsapp, siLeaflet,
+  siN8n, siLangchain, siDocker, siSupabase, siFastapi, siPostgresql,
 } from 'simple-icons';
 
 // Only tools Feros has really used. Each one says where, so an interviewer
@@ -31,6 +32,9 @@ export const TOOLS: Tool[] = [
   { name: 'Hugging Face', group: 'ai', usedIn: 'Models & Transformers (video summarization)', ...i(siHuggingface) },
   { name: 'Higgsfield', group: 'ai', usedIn: 'AI video generation', mono: 'HF', hex: '7C3AED' },
   { name: 'WhatsApp', group: 'ai', usedIn: 'AI workflow automation at Synosys', ...i(siWhatsapp) },
+  { name: 'n8n', group: 'ai', usedIn: 'AI workflow automation: on my build list', learning: true, ...i(siN8n) },
+  { name: 'LangChain', group: 'ai', usedIn: 'LLM apps & RAG pipelines: on my build list', learning: true, ...i(siLangchain) },
+  { name: 'LangGraph', group: 'ai', usedIn: 'Stateful AI agents: on my build list', learning: true, mono: 'LG', hex: '1C3C3C' },
 
   // ML & data
   { name: 'Python', group: 'ml', usedIn: 'Fleet ETL, eval harness, every ML project', ...i(siPython) },
@@ -57,7 +61,11 @@ export const TOOLS: Tool[] = [
   { name: 'Vite', group: 'build', usedIn: 'This site', ...i(siVite) },
   { name: 'Git', group: 'build', usedIn: 'Every project', ...i(siGit) },
   { name: 'GitHub', group: 'build', usedIn: 'github.com/Nseconds', ...i(siGithub) },
-  { name: 'Vercel', group: 'build', usedIn: 'Hosts this portfolio', ...i(siVercel) },
+  { name: 'Vercel', group: 'build', usedIn: 'Hosts this portfolio + Virtual Feros API', ...i(siVercel) },
+  { name: 'Supabase', group: 'build', usedIn: 'Database for upcoming demos', learning: true, ...i(siSupabase) },
+  { name: 'FastAPI', group: 'build', usedIn: 'Python APIs for agent demos: on my build list', learning: true, ...i(siFastapi) },
+  { name: 'PostgreSQL', group: 'build', usedIn: 'SQL agent demo: on my build list', learning: true, ...i(siPostgresql) },
+  { name: 'Docker', group: 'build', usedIn: 'Packaging AI services: on my build list', learning: true, ...i(siDocker) },
 ];
 
 export const TOOL_GROUPS: { id: 'all' | ToolGroup; label: string }[] = [

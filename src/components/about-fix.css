@@ -448,3 +448,24 @@
     font-size: 28px;
   }
 }
+
+/* ---- responsive fixes ---- */
+#about .ab-card,
+#about .ab-right { min-width: 0; }
+
+@media (max-width: 1100px) {
+  #about .ab-title-2 { white-space: normal; }
+  #about .ab-grid { max-width: 760px; }
+}
+@media (max-width: 420px) {
+  #about .ab-card { padding-left: 18px !important; padding-right: 18px !important; }
+  #about .ab-foot { flex-wrap: wrap; row-gap: 10px; }
+  #about .ab-foot-sep { display: none; }
+  #about .ab-right { padding: 0 8px !important; }
+}
+@media (max-width: 600px) {
+  #about .ab-c-python, #about .ab-c-llm { left: -6px; }
+  #about .ab-c-ml, #about .ab-c-auto, #about .ab-c-api { right: -6px; }
+  #about .ab-chip.ab-float { height: 34px; padding: 0 10px; font-size: 12.5px; }
+  #about .ab-building { margin-left: 0; }
+}

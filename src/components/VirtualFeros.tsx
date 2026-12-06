@@ -60,13 +60,13 @@ export const VirtualFeros: React.FC = () => {
         whileHover={{ scale: 1.05, y: -2 }}
         whileTap={{ scale: 0.95 }}
         aria-label="Chat with Virtual Feros (AI assistant)"
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-ink text-paper-surface border-2 border-ink rounded-full pl-1.5 pr-4 py-1.5 shadow-brutal"
+        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 bg-ink text-paper-surface border-2 border-ink rounded-full p-1.5 sm:pr-4 shadow-brutal"
       >
         <span className="relative">
           <img src={portrait} alt="" className="w-9 h-9 rounded-full object-cover object-top bg-crayon-yellow border-2 border-paper-surface" />
           <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#22C55E] border-2 border-ink" />
         </span>
-        <span className="font-mono text-[11px] font-bold uppercase tracking-wider">Ask Virtual Feros</span>
+        <span className="hidden sm:inline font-mono text-[11px] font-bold uppercase tracking-wider">Ask Virtual Feros</span>
       </motion.button>
 
       <AnimatePresence>

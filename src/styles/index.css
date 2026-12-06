@@ -94,3 +94,7 @@ body {
   background-color: #f7c948;
   color: #181511;
 }
+/* Keep section headings clear of the fixed navbar when jumping via nav links */
+section[id] {
+  scroll-margin-top: 88px;
+}

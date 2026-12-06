@@ -54,7 +54,7 @@ export const Skills: React.FC = () => {
                 >
                   {skill}
                   {SKILL_USAGE[skill] && (
-                    <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+8px)] w-52 bg-ink text-paper-surface rounded-sm px-3 py-2 normal-case tracking-normal font-sans text-xs font-medium leading-snug text-left shadow-brutal-sm opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 group-focus:opacity-100 group-focus:scale-100 group-focus:translate-y-0 transition-all duration-200 z-30">
+                    <span className="pointer-events-none absolute left-0 sm:left-1/2 sm:-translate-x-1/2 bottom-[calc(100%+8px)] w-52 max-w-[70vw] bg-ink text-paper-surface rounded-sm px-3 py-2 normal-case tracking-normal font-sans text-xs font-medium leading-snug text-left shadow-brutal-sm opacity-0 scale-90 translate-y-1 group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 group-focus:opacity-100 group-focus:scale-100 group-focus:translate-y-0 transition-all duration-200 z-30">
                       <span className="block font-mono text-[10px] font-bold uppercase tracking-wider text-crayon-yellow">used in</span>
                       {SKILL_USAGE[skill]}
                     </span>

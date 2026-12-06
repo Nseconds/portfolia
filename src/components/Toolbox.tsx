@@ -42,8 +42,8 @@ const Candy: React.FC<{
 
   return (
     <motion.div
-      style={style}
-      className={`group z-10 ${scatter ? '' : 'relative'}`}
+      style={{ ...style, zIndex: open ? 60 : 10 }}
+      className={`group ${scatter ? '' : 'relative'}`}
       drag={scatter && !reduce}
       dragConstraints={bounds}
       dragElastic={0.35}
@@ -100,7 +100,7 @@ const Candy: React.FC<{
         <motion.div
           initial={{ opacity: 0, y: 6, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+6px)] w-48 bg-ink text-paper-surface rounded-sm px-3 py-2 shadow-brutal-sm z-50"
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[calc(100%+6px)] w-44 lg:w-48 max-w-[60vw] bg-ink text-paper-surface rounded-sm px-3 py-2 shadow-brutal-sm z-50"
         >
           <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-crayon-yellow">used in</div>
           <div className="font-sans text-xs leading-snug">{tool.usedIn}</div>
@@ -148,10 +148,10 @@ export const Toolbox: React.FC = () => {
 
       {/* the jar */}
       <div className="relative">
-        <TapeStrip color="mint" position="top-left" rotation="-rotate-3" label="DAILY DRIVERS" />
+        <TapeStrip color="mint" position="top-left" rotation="-rotate-3" label="DAILY DRIVERS" className="!z-0" />
         <div
           ref={jarRef}
-          className="relative bg-paper-surface border-2 border-ink rounded-[28px] shadow-brutal overflow-visible"
+          className="relative z-10 bg-paper-surface border-2 border-ink rounded-[28px] shadow-brutal overflow-visible"
           style={{
             backgroundImage: 'radial-gradient(circle, rgba(24, 21, 17, 0.07) 1.5px, transparent 1.5px)',
             backgroundSize: '20px 20px',

@@ -1301,3 +1301,10 @@
     gap: 10px;
   }
 }
+@media (max-width: 400px) {
+  #work .fw-container { padding-inline: 16px; }
+  #work .fw-head-left { max-width: 100%; }
+}
+@media (max-width: 360px) {
+  #work .fw-heading { font-size: 34px !important; }
+}
