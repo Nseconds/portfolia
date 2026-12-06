@@ -7,6 +7,7 @@ import { HandDrawnStar } from './common/HandDoodles';
 export const FlagshipProjects: React.FC = () => {
   const run = (action?: string) => {
     if (action === 'chat') document.querySelector<HTMLButtonElement>('[aria-label^="Chat with Virtual Feros"]')?.click();
+    else if (action?.startsWith('/')) window.location.href = action;
   };
 
   return (
