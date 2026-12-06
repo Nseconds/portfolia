@@ -38,7 +38,7 @@ Upload a resume and get live, scored job matches. Live at **[mhdferos.vercel.app
 **How it works**
 1. **Read:** the PDF is parsed in the browser with pdf.js. The file never leaves the device; only its text is sent, and it is not stored.
 2. **Profile** (`api/profile.ts`): a free LLM (Gemini → Groq, optional Claude) extracts roles, skills and experience. With no key, a rule-based extractor (`api/_skills.ts`, 80+ skills with aliases) does it, so the app always works for free.
-3. **Jobs** (`api/jobs.ts`): fetched in parallel from official APIs (Remotive and Arbeitnow need no key; Adzuna and Jooble use free keys), de-duplicated and cached for 15 minutes.
+3. **Jobs** (`api/jobs.ts`): fetched in parallel from official APIs (Remotive, Jobicy and Arbeitnow need no key; Adzuna and Jooble use free keys), de-duplicated and cached for 15 minutes.
 4. **Score:** 55% skill fit (matched vs required skills), 35% title fit (with role synonyms), 10% freshness.
 5. **Apply** (`api/pitch.ts`): a tailored application note plus a learning plan for missing skills; jobs open on the original site; an in-browser tracker (saved → applied → interview → offer) exports to CSV.
 

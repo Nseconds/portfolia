@@ -3,6 +3,7 @@
 //
 // Sources (all legal, official APIs):
 //   Remotive   - no key needed (remote jobs)
+//   Jobicy     - no key needed (remote jobs)
 //   Arbeitnow  - no key needed (EU + remote)
 //   Adzuna     - free key: ADZUNA_APP_ID + ADZUNA_APP_KEY (India, UK, US, ...)
 //   Jooble     - free key: JOOBLE_API_KEY (60+ countries incl. UAE)
@@ -49,11 +50,15 @@ const withTimeout = async (url: string, init: RequestInit = {}, ms = 8000) => {
   }
 };
 
-async function remotive(q: string): Promise<Job[]> {
-  const r = await withTimeout(`https://remotive.com/api/remote-jobs?search=${encodeURIComponent(q)}&limit=60`);
-  if (!r.ok) throw new Error(`remotive ${r.status}`);
-  const d = await r.json();
-  return (d.jobs ?? []).map((j: any) => ({
+async function remotive(terms: string[]): Promise<Job[]> {
+  const pages = await Promise.all(
+    terms.map(async (q) => {
+      const r = await withTimeout(`https://remotive.com/api/remote-jobs?search=${encodeURIComponent(q)}&limit=50`);
+      if (!r.ok) throw new Error(`remotive ${r.status}`);
+      return ((await r.json()).jobs ?? []) as any[];
+    })
+  );
+  return pages.flat().map((j: any) => ({
     id: `remotive-${j.id}`,
     title: j.title,
     company: j.company_name,
@@ -89,6 +94,39 @@ async function arbeitnow(q: string): Promise<Job[]> {
       posted: j.created_at ? new Date(j.created_at * 1000).toISOString() : undefined,
       source: 'Arbeitnow',
     }));
+}
+
+async function jobicy(terms: string[]): Promise<Job[]> {
+  const pages = await Promise.all(
+    terms.map(async (tag) => {
+      const r = await withTimeout(`https://jobicy.com/api/v2/remote-jobs?count=50&tag=${encodeURIComponent(tag)}`);
+      if (!r.ok) throw new Error(`jobicy ${r.status}`);
+      return ((await r.json()).jobs ?? []) as any[];
+    })
+  );
+  return pages.flat().map((j: any) => ({
+    id: `jobicy-${j.id}`,
+    title: strip(j.jobTitle),
+    company: j.companyName,
+    location: j.jobGeo || 'Remote',
+    remote: true,
+    url: j.url,
+    description: strip(j.jobDescription || j.jobExcerpt).slice(0, 4000),
+    salary: j.annualSalaryMin ? `${j.salaryCurrency || ''} ${j.annualSalaryMin}${j.annualSalaryMax ? `–${j.annualSalaryMax}` : ''}`.trim() : undefined,
+    posted: j.pubDate,
+    source: 'Jobicy',
+  }));
+}
+
+/** Search terms for boards with weak search: the role itself plus its field. */
+function searchTerms(role: string): string[] {
+  const r = role.toLowerCase();
+  const terms = [role];
+  if (/\b(ai|ml|machine learning|llm|genai|artificial)\b/.test(r)) terms.push('machine learning', 'AI engineer');
+  else if (/data scien/.test(r)) terms.push('data science', 'machine learning');
+  else if (/analyst|analytics|bi\b/.test(r)) terms.push('data analyst');
+  else if (/python/.test(r)) terms.push('python');
+  return Array.from(new Set(terms.map((t) => t.toLowerCase()))).slice(0, 3);
 }
 
 const ADZUNA_COUNTRY: Record<string, string> = { india: 'in', any: 'in', remote: 'gb' };
@@ -204,8 +242,9 @@ export function scoreJob(job: Job, role: string, skills: string[]) {
   const missing = needed.filter((s) => !have.has(s.toLowerCase()));
   // at least 4 in the denominator, so matching 1 of 1 detected skill is not a 'perfect' fit
   const skillFit = needed.length ? matched.length / Math.min(Math.max(needed.length, 4), 10) : 0.15;
-  const score = Math.round(100 * (0.55 * Math.min(skillFit, 1) + 0.35 * titleScore(role, job.title) + 0.1 * recency(job.posted)));
-  return { score: Math.min(score, 99), matched, missing: missing.slice(0, 8) };
+  const titleFit = titleScore(role, job.title);
+  const score = Math.round(100 * (0.55 * Math.min(skillFit, 1) + 0.35 * titleFit + 0.1 * recency(job.posted)));
+  return { score: Math.min(score, 99), matched, missing: missing.slice(0, 8), titleFit };
 }
 
 const cache = new Map<string, { at: number; jobs: Job[]; sources: Record<string, string> }>();
@@ -228,8 +267,10 @@ export default async function handler(req: any, res: any) {
   let entry = cache.get(key);
   if (!entry || Date.now() - entry.at > 15 * 60_000) {
     const sources: Record<string, string> = {};
+    const terms = searchTerms(role);
     const runs: [string, Promise<Job[]>][] = [
-      ['Remotive', remotive(role)],
+      ['Remotive', remotive(terms)],
+      ['Jobicy', jobicy(terms.map((t) => t.replace(/\s+/g, '-')))],
       ['Arbeitnow', arbeitnow(role)],
       ['Adzuna', adzuna(role, location, city)],
       ['Jooble', jooble(role, location, city)],
@@ -261,6 +302,9 @@ export default async function handler(req: any, res: any) {
   const results = entry.jobs
     .filter((j) => locationOk(j, location) && isEnglish(`${j.title} ${j.description}`))
     .map((j) => ({ ...j, description: j.description.slice(0, 600), ...scoreJob(j, role, skills) }))
+    // relevance gate: the job must be in the field (title) or share real skills
+    .filter((j) => j.titleFit >= 0.4 || j.matched.length >= 3)
+    .map(({ titleFit, ...j }) => j)
     .sort((a, b) => b.score - a.score)
     .slice(0, 40);
 
