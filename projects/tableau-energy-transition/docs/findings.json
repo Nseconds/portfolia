@@ -1,0 +1,100 @@
+{
+  "countries": 220,
+  "years": "2000-2025",
+  "latest_complete_year": 2024,
+  "world": {
+    "low_carbon_share_elec": {
+      "2000": 35.34,
+      "2015": 33.52,
+      "2024": 40.91
+    },
+    "solar_share_elec": {
+      "2000": 0.01,
+      "2015": 1.07,
+      "2024": 6.93
+    },
+    "wind_share_elec": {
+      "2000": 0.2,
+      "2015": 3.46,
+      "2024": 8.11
+    },
+    "coal_share_elec": {
+      "2000": 38.02,
+      "2015": 38.68,
+      "2024": 34.07
+    },
+    "gco2_per_kwh": {
+      "2000": 527.26,
+      "2015": 533.38,
+      "2024": 471.08
+    },
+    "generation_twh": {
+      "2000": 15278.78,
+      "2015": 24002.35,
+      "2024": 30930.23
+    }
+  },
+  "uae": {
+    "low_carbon_share_elec": {
+      "2015": 0.24,
+      "2024": 31.73
+    },
+    "nuclear_share_elec": {
+      "2015": 0.0,
+      "2024": 22.92
+    },
+    "solar_share_elec": {
+      "2015": 0.24,
+      "2024": 8.58
+    },
+    "gas_share_elec": {
+      "2015": 99.76,
+      "2024": 68.27
+    },
+    "gco2_per_kwh": {
+      "2015": 675.22,
+      "2024": 467.51
+    }
+  },
+  "india": {
+    "low_carbon_share_elec": {
+      "2015": 17.55,
+      "2024": 22.49
+    },
+    "solar_share_elec": {
+      "2015": 0.54,
+      "2024": 7.03
+    },
+    "wind_share_elec": {
+      "2015": 2.5,
+      "2024": 4.0
+    },
+    "coal_share_elec": {
+      "2015": 76.8,
+      "2024": 74.53
+    },
+    "gco2_per_kwh": {
+      "2015": 750.63,
+      "2024": 705.4
+    },
+    "kwh_per_person": {
+      "2015": 986.85,
+      "2024": 1403.59
+    }
+  },
+  "top10_low_carbon_gain_since_2015": {
+    "Portugal": 37.56,
+    "Netherlands": 37.35,
+    "Belarus": 36.32,
+    "Venezuela": 32.32,
+    "United Arab Emirates": 31.5,
+    "Chile": 26.84,
+    "Denmark": 23.41,
+    "Jordan": 22.87,
+    "Bulgaria": 21.59,
+    "Ecuador": 21.34
+  },
+  "uae_rank_low_carbon_gain": 5,
+  "india_rank_low_carbon_gain": 57,
+  "leaderboard_countries": 106
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Feros Delivery Risk",
+  "dataColors": ["#2E5EAA", "#F2A541", "#D64550", "#2E9E6A", "#7A5CFA", "#3BB4C1", "#9AA5B1", "#E36397"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2933",
+  "tableAccent": "#2E5EAA",
+  "good": "#2E9E6A",
+  "neutral": "#F2A541",
+  "bad": "#D64550",
+  "maximum": "#D64550",
+  "center": "#F2A541",
+  "minimum": "#2E9E6A",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#1F2933" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1F2933" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#52606D" },
+    "callout": { "fontFace": "Segoe UI Bold", "fontSize": 26, "color": "#1F2933" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [{ "show": true, "color": { "solid": { "color": "#E4E7EB" } }, "radius": 8 }],
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } } }],
+        "dropShadow": [{ "show": false }]
+      }
+    },
+    "page": { "*": { "background": [{ "color": { "solid": { "color": "#F5F7FA" } }, "transparency": 0 }] } }
+  }
+}

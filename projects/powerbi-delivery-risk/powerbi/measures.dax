@@ -1,0 +1,135 @@
+// =====================================================================
+//  Delivery Promise & Late-Risk Dashboard - DAX measures
+//  How to add: Home > Enter data > name the table "_Measures" (one empty column) > Load.
+//  Then select _Measures > New measure > paste ONE block at a time (name = text before "=").
+//  Folder names in [brackets] are the Display Folder to set in Model view.
+// =====================================================================
+
+// ---------- [1 Volume]
+Orders = COUNTROWS ( fact_orders )
+
+Delivered Orders =
+CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_delivered] = 1 )
+
+Open Orders =
+CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_delivered] = 0, NOT fact_orders[order_status] IN { "canceled", "unavailable" } )
+
+Revenue = SUM ( fact_orders[paid] )
+
+Avg Order Value = DIVIDE ( [Revenue], [Orders] )
+
+Freight % of Product Value =
+DIVIDE ( SUM ( fact_orders[freight] ), SUM ( fact_orders[product_value] ) )
+
+// ---------- [2 Delivery promise]
+Late Orders =
+CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_late] = 1 )
+
+Late Rate % = DIVIDE ( [Late Orders], [Delivered Orders] )
+
+On-Time Rate % = 1 - [Late Rate %]
+
+Avg Delivery Days =
+CALCULATE ( AVERAGE ( fact_orders[delivery_days] ), fact_orders[is_delivered] = 1 )
+
+Avg Promised Days =
+CALCULATE ( AVERAGE ( fact_orders[promised_days] ), fact_orders[is_delivered] = 1 )
+
+Promise Buffer Days = [Avg Promised Days] - [Avg Delivery Days]
+
+Avg Days Late (late orders) =
+CALCULATE ( AVERAGE ( fact_orders[days_vs_promise] ), fact_orders[is_late] = 1 )
+
+Late Rate % Prev Month =
+CALCULATE ( [Late Rate %], DATEADD ( dim_date[date], -1, MONTH ) )
+
+Late Rate Change (pts) =
+IF ( NOT ISBLANK ( [Late Rate % Prev Month] ), ( [Late Rate %] - [Late Rate % Prev Month] ) * 100 )
+
+Late Rate Colour =
+SWITCH ( TRUE (), [Late Rate %] >= 0.10, "#D64550", [Late Rate %] >= 0.07, "#F2A541", "#2E9E6A" )
+
+// ---------- [3 Where the delay happens]
+Avg Approval Hours =
+CALCULATE ( AVERAGE ( fact_orders[approval_hours] ), fact_orders[is_delivered] = 1 )
+
+Avg Seller Handling Days =
+CALCULATE ( AVERAGE ( fact_orders[handling_days] ), fact_orders[is_delivered] = 1 )
+
+Avg Carrier Transit Days =
+CALCULATE ( AVERAGE ( fact_orders[transit_days] ), fact_orders[is_delivered] = 1 )
+
+Seller Shipped Late % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[seller_shipped_late] = 1 ),
+    CALCULATE ( COUNTROWS ( fact_orders ), NOT ISBLANK ( fact_orders[seller_shipped_late] ) )
+)
+
+Late Rate % - Seller Late =
+CALCULATE ( [Late Rate %], fact_orders[seller_shipped_late] = 1 )
+
+Late Rate % - Seller On Time =
+CALCULATE ( [Late Rate %], fact_orders[seller_shipped_late] = 0 )
+
+Late Rate % - Same State =
+CALCULATE ( [Late Rate %], fact_orders[same_state] = 1 )
+
+Late Rate % - Cross State =
+CALCULATE ( [Late Rate %], fact_orders[same_state] = 0 )
+
+// ---------- [4 Customer experience]
+Avg Review = AVERAGE ( fact_orders[review_score] )
+
+Avg Review - On Time =
+CALCULATE ( [Avg Review], fact_orders[is_late] = 0 )
+
+Avg Review - Late =
+CALCULATE ( [Avg Review], fact_orders[is_late] = 1 )
+
+Review Gap (On Time - Late) = [Avg Review - On Time] - [Avg Review - Late]
+
+1-Star Share % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[review_score] = 1 ),
+    CALCULATE ( COUNTROWS ( fact_orders ), NOT ISBLANK ( fact_orders[review_score] ) )
+)
+
+5-Star Share % =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[review_score] = 5 ),
+    CALCULATE ( COUNTROWS ( fact_orders ), NOT ISBLANK ( fact_orders[review_score] ) )
+)
+
+// ---------- [5 ML late-risk]
+High Risk Orders =
+CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[risk_band] = "High" )
+
+Avg Late Risk = AVERAGE ( fact_orders[late_risk] )
+
+Revenue in High-Risk Orders =
+CALCULATE ( [Revenue], fact_orders[risk_band] = "High" )
+
+Open High-Risk Orders =
+CALCULATE ( [Open Orders], fact_orders[risk_band] = "High" )
+
+// Honest model check: only orders from the test period (after 1 Apr 2018) have out-of-time scores
+Late Rate % - Top 10% Risk (out-of-time) =
+VAR cutoff =
+    PERCENTILEX.INC (
+        FILTER ( ALL ( fact_orders ), NOT ISBLANK ( fact_orders[late_risk_out_of_time] ) ),
+        fact_orders[late_risk_out_of_time], 0.9 )
+RETURN
+    CALCULATE ( [Late Rate %], fact_orders[late_risk_out_of_time] >= cutoff )
+
+Late Rate % - Test Period =
+CALCULATE ( [Late Rate %], NOT ISBLANK ( fact_orders[late_risk_out_of_time] ) )
+
+Model Lift (Top 10%) = DIVIDE ( [Late Rate % - Top 10% Risk (out-of-time)], [Late Rate % - Test Period] )
+
+// ---------- [6 Labels]
+Subtitle =
+VAR st = SELECTEDVALUE ( dim_state[state_name], "all states" )
+RETURN
+    FORMAT ( [Delivered Orders], "#,0" ) & " delivered orders in " & st & " · "
+        & FORMAT ( [Late Rate %], "0.0%" ) & " late · avg review "
+        & FORMAT ( [Avg Review], "0.00" )
