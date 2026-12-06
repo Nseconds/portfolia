@@ -10,6 +10,7 @@ const SUGGESTIONS = [
   'How does SynoHub work?',
   'What ML has he done with GPS data?',
   'Is he open to new roles?',
+  'Paste a job description: is he a fit?',
 ];
 
 const GREETING: Msg = {
@@ -145,7 +146,7 @@ export const VirtualFeros: React.FC = () => {
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                maxLength={600}
+                maxLength={3000}
                 placeholder="Ask about Feros's work…"
                 aria-label="Your question"
                 className="flex-1 bg-paper border-2 border-ink rounded-sm px-3 py-2 font-sans text-sm text-ink placeholder:text-ink/40 focus:outline-none focus:ring-2 focus:ring-crayon-yellow"

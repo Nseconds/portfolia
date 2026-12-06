@@ -143,3 +143,9 @@ export const LESSONS_DATA = [
   { broke: "The same customer was typed 10 different ways in messages.", fixed: "Designed multi-stage fuzzy entity resolution with candidate scoring, and asks the user when unsure." },
   { broke: "Presence prediction hit thousands of location classes and memory limits.", fixed: "Learned high-cardinality handling, Top-5 evaluation and time-based validation instead of random splits." },
 ];
+
+// Certificates, courses, workshops and events. Feros adds new ones here.
+// Only real items with real dates. "link" can point to the certificate.
+export const CERTIFICATES_DATA: { title: string; issuer: string; date: string; kind: 'certificate' | 'workshop' | 'event' | 'course'; link?: string }[] = [
+  { title: 'IBM Data Science Professional Certificate', issuer: 'IBM · Coursera', date: 'Jul 2024 – Feb 2025', kind: 'certificate' },
+];
