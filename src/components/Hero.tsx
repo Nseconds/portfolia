@@ -92,7 +92,7 @@ export const Hero: React.FC = () => {
                 </span>
                 <span className="font-mono text-xs text-ink/40 font-bold">|</span>
                 <span className="font-mono text-[11px] font-bold text-ink uppercase tracking-wider">
-                  CREATIVE ENGINEER
+                  LLM · ML · AUTOMATION
                 </span>
               </div>
 
@@ -200,7 +200,7 @@ export const Hero: React.FC = () => {
             {/* 5. questions before pixels ↘ */}
             <div className="col-span-2 sm:col-span-1 flex items-center justify-end space-x-1 sm:border-l sm:border-ink/15 sm:pl-3">
               <span className="font-handwriting text-base font-bold text-ink/75">
-                questions before pixels
+                messy data → products
               </span>
               <span className="font-handwriting text-base font-bold text-ink/75">↘</span>
             </div>

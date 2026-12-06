@@ -6,7 +6,6 @@ import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Capabilities } from './components/Capabilities';
 import { FeaturedWork } from './components/FeaturedWork';
-import { TrustedSection } from './components/TrustedSection';
 import { Experiments } from './components/Experiments';
 import { Skills } from './components/Skills';
 import { Contact } from './components/Contact';
@@ -30,7 +29,6 @@ export const App: React.FC = () => {
         <About />
         <Capabilities />
         <FeaturedWork />
-        <TrustedSection />
         <Experiments />
         <Skills />
         <Contact />

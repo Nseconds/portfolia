@@ -12,10 +12,10 @@ export const Footer: React.FC = () => {
         {/* Left Column: Monogram & Identity */}
         <div className="text-center md:text-left space-y-1">
           <div className="font-mono text-sm font-bold tracking-wider text-ink uppercase">
-            YOUR NAME
+            MUHAMMAD FEROS FAZALUDEEN
           </div>
           <div className="font-mono text-xs text-ink/60 uppercase tracking-widest">
-            CREATIVE PROFESSIONAL
+            AI / ML ENGINEER
           </div>
         </div>
 
@@ -25,10 +25,10 @@ export const Footer: React.FC = () => {
             ABOUT
           </a>
           <a href="#work" className="hover:text-crayon-pink transition-colors">
-            CASE STUDY
+            WORK
           </a>
           <a href="#playground" className="hover:text-crayon-pink transition-colors">
-            PLAYGROUND
+            LAB
           </a>
           <a href="#contact" className="hover:text-crayon-pink transition-colors">
             CONTACT

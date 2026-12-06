@@ -10,14 +10,14 @@ export const Skills: React.FC = () => {
       <div className="mb-12 pb-4 border-b-2 border-ink/20 flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="font-handwriting text-2xl md:text-3xl font-bold text-crayon-blue block transform -rotate-1">
-            capabilities & craft
+            what I actually use
           </span>
           <h2 className="font-sans text-4xl sm:text-5xl font-black uppercase text-ink mt-1">
             SKILLS & TOOLING
           </h2>
         </div>
         <div className="font-mono text-xs text-ink/60">
-          // ZERO PERCENTAGE BARS. ONLY PROVEN DISCIPLINES.
+          // ONLY SKILLS BACKED BY REAL PROJECTS.
         </div>
       </div>
 
@@ -61,8 +61,8 @@ export const Skills: React.FC = () => {
 
             {/* Bottom Annotation */}
             <div className="mt-6 pt-3 border-t border-dashed border-ink/20 flex items-center justify-between font-mono text-[10px] text-ink/50 uppercase">
-              <span>TAGGED FOR EXCELLENCE</span>
-              <span>READY TO DEPLOY</span>
+              <span>USED IN REAL WORK</span>
+              <span>NO FILLER</span>
             </div>
           </div>
         ))}

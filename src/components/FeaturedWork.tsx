@@ -77,13 +77,17 @@ const ProjectCardItem: React.FC<{
           <h3 className="fw-title">
             <span className="fw-title-hl">{project.title}</span>
           </h3>
-          <a
-            href={project.href}
-            aria-label={`Open ${project.title} case study`}
-            className="fw-ext-link"
-          >
-            <SquareArrowOutUpRight size={26} strokeWidth={2} aria-hidden="true" />
-          </a>
+          {project.href !== '#' && (
+            <a
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.title} on GitHub`}
+              className="fw-ext-link"
+            >
+              <SquareArrowOutUpRight size={26} strokeWidth={2} aria-hidden="true" />
+            </a>
+          )}
         </div>
 
         <p className="fw-desc">{project.desc}</p>
@@ -190,8 +194,8 @@ export const FeaturedWork: React.FC = () => {
 
           {/* Right: Yellow CTA Button */}
           <div className="fw-head-right">
-            <a href="#" className="fw-cta">
-              VIEW ALL PROJECTS ↗
+            <a href="https://github.com/Nseconds" target="_blank" rel="noopener noreferrer" className="fw-cta">
+              ALL CODE ON GITHUB ↗
             </a>
             <svg
               className="fw-cta-sparks"

@@ -13,11 +13,11 @@ export const Capabilities: React.FC = () => {
             [CAPABILITIES MATRIX]
           </span>
           <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-black uppercase text-ink mt-1">
-            WHAT I BRING TO THE TABLE
+            WHAT I DO WITH AI
           </h2>
         </div>
         <div className="font-handwriting text-xl text-ink/70 flex items-center space-x-2">
-          <span>tactile paper strips</span>
+          <span>messy data → working products</span>
           <HandDrawnStar size={20} color="#ff4d8d" />
         </div>
       </div>

@@ -90,13 +90,13 @@ export const Contact: React.FC = () => {
               <TapeStrip color="mint" position="top-right" rotation="rotate-12" />
               <div className="w-36 h-36 mx-auto bg-paper-dark border border-ink/40 rounded-sm overflow-hidden flex items-center justify-center">
                 <img
-                  src="/assets/images/profilePlaceholder.svg"
-                  alt="Contact Profile Placeholder"
+                  src="/assets/images/feros_portrait.png"
+                  alt="Muhammad Feros Fazaludeen"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="mt-2 font-handwriting text-sm font-bold text-ink">
-                YOUR NAME · 2026
+                FEROS · 2026
               </div>
             </div>
 
@@ -110,6 +110,8 @@ export const Contact: React.FC = () => {
                   <a
                     key={soc.name}
                     href={soc.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="font-mono text-xs px-2.5 py-1 bg-paper border border-ink/40 rounded-sm hover:bg-crayon-yellow hover:border-ink font-bold text-ink transition-colors flex items-center space-x-1"
                   >
                     <span>{soc.name}</span>

@@ -12,14 +12,14 @@ export const Experiments: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-4 border-b-2 border-ink/20">
         <div>
           <span className="font-handwriting text-2xl md:text-3xl font-bold text-crayon-pink block transform -rotate-1">
-            playground & prototypes
+            what I&apos;m building next
           </span>
           <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl font-black uppercase text-ink mt-1">
-            MORE THINGS // ARCHIVE
+            THE LAB
           </h2>
         </div>
         <div className="font-mono text-xs uppercase font-bold text-ink/60 flex items-center space-x-2">
-          <span>CREATIVE LAB EXPLORATIONS</span>
+          <span>LIVE DEMOS COMING HERE</span>
           <HandDrawnStar size={20} color="#ff4d8d" />
         </div>
       </div>
@@ -64,7 +64,7 @@ export const Experiments: React.FC = () => {
               <div className="w-full aspect-video bg-paper-dark border border-ink/30 rounded-sm mb-4 flex flex-col items-center justify-center p-2 text-center">
                 <Sparkles className="w-5 h-5 text-ink/40 mb-1" />
                 <span className="font-mono text-[9px] uppercase font-bold text-ink/70">
-                  [INTERACTIVE CANVAS]
+                  [LIVE DEMO SOON]
                 </span>
               </div>
             </div>
