@@ -196,10 +196,14 @@ export function scoreJob(job: Job, role: string, skills: string[]) {
 const cache = new Map<string, { at: number; jobs: Job[]; sources: Record<string, string> }>();
 
 export default async function handler(req: any, res: any) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).json({ error: 'GET or POST only' });
   if (limited(clientIp(req), 30)) return res.status(429).json({ error: 'Too many searches. Please wait a few minutes.' });
 
-  const body = readBody(req);
+  // GET /api/jobs?role=AI%20Engineer&location=india&skills=Python,SQL  (handy for sharing and testing)
+  const body =
+    req.method === 'GET'
+      ? { role: req.query?.role, location: req.query?.location, city: req.query?.city, skills: String(req.query?.skills || '').split(',').filter(Boolean) }
+      : readBody(req);
   const role = String(body.role || 'AI Engineer').slice(0, 80);
   const skills: string[] = (Array.isArray(body.skills) ? body.skills : []).map(String).slice(0, 60);
   const location = ['india', 'uae', 'remote', 'any'].includes(body.location) ? body.location : 'any';
