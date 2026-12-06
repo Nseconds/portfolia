@@ -24,13 +24,13 @@ export const MiniDemo: React.FC<{ kind: DemoKind }> = ({ kind }) => {
       return (
         <Screen>
           <div className="p-3 space-y-2">
-            <motion.div {...a({ animate: { opacity: [0, 1, 1, 0] }, transition: loop(5) })} className="ml-auto w-3/5 h-5 rounded-md bg-ink" />
-            <motion.div {...a({ animate: { opacity: [0, 0, 1, 1, 0] }, transition: loop(5) })} className="w-4/5 rounded-md border-2 border-ink bg-crayon-yellow/70 p-1.5 space-y-1">
+            <motion.div {...a({ animate: { opacity: [1, 1, 1, 0.2, 1] }, transition: loop(5) })} className="ml-auto w-3/5 h-5 rounded-md bg-ink" style={{ opacity: 1 }} />
+            <motion.div {...a({ animate: { opacity: [0.3, 1, 1, 1, 0.3] }, transition: loop(5) })} className="w-4/5 rounded-md border-2 border-ink bg-crayon-yellow/70 p-1.5 space-y-1">
               <div className="h-1.5 w-full bg-ink/40 rounded" />
               <div className="h-1.5 w-3/4 bg-ink/40 rounded" />
               <div className="h-1.5 w-1/2 bg-ink/40 rounded" />
             </motion.div>
-            <motion.div {...a({ animate: { opacity: [0, 0, 0, 1, 0] }, transition: loop(5) })} className="inline-flex gap-1 font-mono text-[9px] font-bold">
+            <motion.div {...a({ animate: { opacity: [0.2, 0.2, 1, 1, 0.2] }, transition: loop(5) })} className="inline-flex gap-1 font-mono text-[9px] font-bold">
               <span className="px-1.5 py-0.5 bg-crayon-mint border border-ink rounded">MATCH 8/10</span>
               <span className="px-1.5 py-0.5 bg-crayon-pink/70 border border-ink rounded">2 GAPS</span>
             </motion.div>

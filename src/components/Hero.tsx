@@ -212,10 +212,10 @@ export const Hero: React.FC = () => {
         {/* Top-Right Yellow Sticky Note */}
         <div className="hidden xl:block absolute -top-8 -right-6 z-30">
           <StickyNote
-            text="MADE THINGS"
+            text="SHIPS LLM SYSTEMS"
             color="yellow"
             rotation="rotate-3"
-            tag="CRAFT"
+            tag="BUILD"
             showPin={true}
           />
         </div>
@@ -239,10 +239,10 @@ export const Hero: React.FC = () => {
         {/* Bottom-Left Pink Sticky Note */}
         <div className="hidden xl:block absolute -bottom-6 -left-6 z-30">
           <StickyNote
-            text="SWEAT THE DETAILS"
+            text="EVALS BEFORE HYPE"
             color="pink"
             rotation="-rotate-3"
-            tag="PRINCIPLE"
+            tag="RULE #1"
             showPin={true}
           />
         </div>
@@ -250,9 +250,9 @@ export const Hero: React.FC = () => {
 
       {/* Mobile Sticky Notes (Organized cleanly below the frame to prevent horizontal scroll) */}
       <div className="flex xl:hidden flex-wrap gap-2 mt-4 justify-center">
-        <StickyNote text="MADE THINGS" color="yellow" rotation="-rotate-1" tag="CRAFT" showPin={false} />
+        <StickyNote text="SHIPS LLM SYSTEMS" color="yellow" rotation="-rotate-1" tag="BUILD" showPin={false} />
         <StickyNote text="AI/ML ENGINEER" color="cyan" rotation="rotate-1" tag="DISCIPLINE" showPin={false} />
-        <StickyNote text="SWEAT THE DETAILS" color="pink" rotation="-rotate-2" tag="PRINCIPLE" showPin={false} />
+        <StickyNote text="EVALS BEFORE HYPE" color="pink" rotation="-rotate-2" tag="RULE #1" showPin={false} />
       </div>
     </section>
   );

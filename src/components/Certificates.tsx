@@ -6,7 +6,7 @@ import { CERTIFICATES_DATA } from '../data/portfolioData';
 const ICONS = { certificate: Award, workshop: Presentation, event: CalendarDays, course: BookOpen };
 
 export const Certificates: React.FC = () => (
-  <section id="learning" className="py-16 md:py-24 px-4 md:px-8 max-w-6xl mx-auto">
+  <section id="learning" className="py-12 md:py-16 px-4 md:px-8 max-w-6xl mx-auto">
     <div className="mb-10 pb-4 border-b-2 border-ink/20">
       <span className="font-handwriting text-2xl md:text-3xl font-bold text-crayon-blue block transform -rotate-1">
         always levelling up

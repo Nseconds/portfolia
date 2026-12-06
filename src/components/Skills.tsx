@@ -5,7 +5,7 @@ import { SkillIcon, CATEGORY_ICONS } from '../data/skillIcons';
 
 export const Skills: React.FC = () => {
   return (
-    <section id="skills" className="py-20 md:py-28 px-4 md:px-8 max-w-6xl mx-auto">
+    <section id="skills" className="py-16 md:py-20 px-4 md:px-8 max-w-6xl mx-auto">
       {/* Header */}
       <div className="mb-12 pb-4 border-b-2 border-ink/20 flex flex-wrap items-end justify-between gap-4">
         <div>

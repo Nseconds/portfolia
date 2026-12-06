@@ -4,7 +4,7 @@ import { JOURNEY_DATA, LESSONS_DATA } from '../data/portfolioData';
 import { HandDrawnStar } from './common/HandDoodles';
 
 export const Journey: React.FC = () => (
-  <section id="journey" className="py-20 md:py-28 px-4 md:px-8 max-w-6xl mx-auto">
+  <section id="journey" className="py-16 md:py-20 px-4 md:px-8 max-w-6xl mx-auto">
     <div className="mb-12 pb-4 border-b-2 border-ink/20 flex flex-wrap items-end justify-between gap-4">
       <div>
         <span className="font-handwriting text-2xl md:text-3xl font-bold text-crayon-pink block transform -rotate-1">
