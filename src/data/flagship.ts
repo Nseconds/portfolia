@@ -43,7 +43,7 @@ export const FLAGSHIP: Flagship[] = [
     id: 'waiter-vision',
     title: 'Waiter Call Vision',
     tagline: 'CCTV spots tables waiting for service',
-    body: 'YOLO pose detection finds raised hands and long waits per table, then lights up a kitchen screen. Runs in your browser, plus a Python CCTV app for real cameras.',
+    body: 'YOLO pose plus a hand-raise classifier I trained on 6,881 labeled people from real CCTV (F1 0.66, up from 0.16 for a hand-written rule). Flags raised hands and long waits per table on a kitchen screen. Runs in your browser, plus a Python CCTV app with tracking and n8n alerts.',
     stack: ['YOLOv8 Pose', 'ONNX Web', 'OpenCV', 'Webhooks'],
     demo: 'vision',
     status: 'live',
