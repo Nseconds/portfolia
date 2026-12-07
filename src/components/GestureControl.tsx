@@ -13,9 +13,8 @@ import { Hand, X } from 'lucide-react';
  *   pinch (thumb + index)       -> click whatever the pointer is over
  */
 
-const WASM = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0/wasm';
-const MODEL =
-  'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+const WASM = '/mediapipe/wasm'; // self-hosted (copied from node_modules/@mediapipe/tasks-vision/wasm)
+const MODEL = '/models/hand_landmarker.task'; // self-hosted: Google's bucket blocks cross-site loading (CORS)
 
 type Status = 'off' | 'asking' | 'loading' | 'on' | 'error';
 
