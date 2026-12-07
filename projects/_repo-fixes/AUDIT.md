@@ -1,14 +1,14 @@
 # Resume projects: GitHub check (6 Dec 2026)
 
 Each repo was cloned fresh and checked the way a recruiter or interviewer would: does it install, does it run, do the numbers match the README and resume?
-The fixed files are in this folder. Copy them into each repo (or let Claude push them once repo access is granted).
+**Update 7 Dec 2026: all fixes below are pushed to the repos.** This folder is kept as a backup.
 
 | Project (resume) | Repo | Runs from a fresh clone? | Main problem | Fix ready |
 |---|---|---|---|---|
-| Tomato Leaf Disease Detection | `Tomato-Leaf-Disease-Detection-` | ❌ No | The trained model file is not in the repo, and the code loads it from a path on your old laptop (`/home/ubuntuwsl/...`) | ✅ `app.py`, `.gitignore` |
+| Tomato Leaf Disease Detection | `Tomato-Leaf-Disease-Detection-` | ❌ No | The trained model file is not in the repo, and the code loads it from a path on your old laptop (`/home/ubuntuwsl/...`) | ✅ Pushed: model auto-downloads on first run |
 | (older version) | `Tomato-leaf-disease-detection-using-cnn` | ⚠️ Only after training | No model file; README is one line | Merge into the main repo or archive |
-| Employee Attrition Dashboard | `employee_attrition_analysis` | ❌ No | 1) `requirements.txt` pins scikit-learn 1.2.2, but the model was saved with 1.5.1, so it can't load. 2) With current pandas the app crashes ("invalid literal for int(): 'Non-Travel'"). 3) The model catches only ~1 in 6 leavers | ✅ `app.py`, `train.py`, `requirements.txt` (tested: runs) |
-| AI Video Summarizer (internship) | `AI_video_summary` | ❌ No | `requirements.txt` lists 5 packages; the code needs 11 (whisper, transformers, ultralytics, spacy + model are missing). Two empty stray files (`summ`, `summar`) | ✅ `requirements.txt` |
+| Employee Attrition Dashboard | `employee_attrition_analysis` | ❌ No | 1) `requirements.txt` pins scikit-learn 1.2.2, but the model was saved with 1.5.1, so it can't load. 2) With current pandas the app crashes ("invalid literal for int(): 'Non-Travel'"). 3) The model catches only ~1 in 6 leavers | ✅ Pushed and tested |
+| AI Video Summarizer (internship) | `AI_video_summary` | ❌ No | `requirements.txt` lists 5 packages; the code needs 11 (whisper, transformers, ultralytics, spacy + model are missing). Two empty stray files (`summ`, `summar`) | ✅ Pushed (also fixed upload-folder and flash() crashes) |
 | RAG Chatbot | none found | — | No public repo backs this resume line | Build one, or remove the line |
 
 ## Details
