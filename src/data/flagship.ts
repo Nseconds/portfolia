@@ -12,6 +12,7 @@ export interface Flagship {
   status: 'live' | 'soon';
   tint: string;
   cta?: { label: string; action: string };
+  repo?: string;
 }
 
 export const FLAGSHIP: Flagship[] = [
@@ -36,6 +37,7 @@ export const FLAGSHIP: Flagship[] = [
     status: 'live',
     tint: '#E4EEFB',
     cta: { label: 'Try it now', action: '/jobs/' },
+    repo: 'https://github.com/Nseconds/job-finder-agent',
   },
   {
     id: 'waiter-vision',
@@ -47,6 +49,7 @@ export const FLAGSHIP: Flagship[] = [
     status: 'live',
     tint: '#E3F5DC',
     cta: { label: 'Try it now', action: '/waiter/' },
+    repo: 'https://github.com/Nseconds/waiter-call-vision',
   },
   {
     id: 'youtube-agent',
@@ -58,6 +61,7 @@ export const FLAGSHIP: Flagship[] = [
     status: 'live',
     tint: '#FDE6EC',
     cta: { label: 'Try it now', action: '/shorts/' },
+    repo: 'https://github.com/Nseconds/trend-to-shorts',
   },
   {
     id: 'instagram-agent',

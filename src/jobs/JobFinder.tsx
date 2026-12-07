@@ -491,8 +491,8 @@ export const JobFinder: React.FC = () => {
         <footer className="pt-6 pb-10 text-center font-mono text-[11px] text-ink/60 space-y-1">
           <div>Jobs from Remotive, Jobicy, Arbeitnow, Adzuna and Jooble official APIs. Scores are estimates; always read the full posting.</div>
           <div>
-            Built by <a href="/" className="underline">Muhammad Feros</a> ·{' '}
-            <a href="https://github.com/Nseconds/portfolia/tree/main/api" target="_blank" rel="noopener noreferrer" className="underline">source code</a>
+            Built by <a href="https://mhdferos.vercel.app/" className="underline">Muhammad Feros</a> ·{' '}
+            <a href="https://github.com/Nseconds/job-finder-agent" target="_blank" rel="noopener noreferrer" className="underline">source code</a>
           </div>
         </footer>
       </main>

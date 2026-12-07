@@ -57,13 +57,27 @@ export const FlagshipProjects: React.FC = () => {
                 </span>
               ))}
             </div>
-            {p.cta && (
-              <button
-                onClick={() => run(p.cta!.action)}
-                className="mt-4 self-start bg-ink text-paper-surface border-2 border-ink rounded-sm px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider shadow-brutal-sm hover:bg-crayon-pink hover:text-ink transition-colors"
-              >
-                {p.cta.label} →
-              </button>
+            {(p.cta || p.repo) && (
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {p.cta && (
+                  <button
+                    onClick={() => run(p.cta!.action)}
+                    className="bg-ink text-paper-surface border-2 border-ink rounded-sm px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider shadow-brutal-sm hover:bg-crayon-pink hover:text-ink transition-colors"
+                  >
+                    {p.cta.label} →
+                  </button>
+                )}
+                {p.repo && (
+                  <a
+                    href={p.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-paper-surface text-ink border-2 border-ink rounded-sm px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-crayon-yellow transition-colors"
+                  >
+                    Code ↗
+                  </a>
+                )}
+              </div>
             )}
           </motion.article>
         ))}

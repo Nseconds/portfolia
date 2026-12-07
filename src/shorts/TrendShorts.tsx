@@ -11,7 +11,7 @@ const TRENDS = [
   'Lucia and Jason: what we know about the GTA 6 protagonists',
 ];
 const PALETTES: [string, string][] = [['#ff5fa2', '#ffa600'], ['#00c2ff', '#8c52ff'], ['#ff3d71', '#4f1787'], ['#20e3b2', '#2980fe']];
-const REPO = 'https://github.com/Nseconds/portfolia/tree/main/projects/trend-to-shorts';
+const REPO = 'https://github.com/Nseconds/trend-to-shorts';
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
   const words = text.split(' ');
@@ -177,7 +177,7 @@ export function TrendShorts() {
           ))}
         </section>
         <footer className="text-center font-mono text-[11px] text-ink/60 pb-6">
-          Python agent and full pipeline: <a className="underline" href={REPO} target="_blank" rel="noreferrer">projects/trend-to-shorts</a> · built by Muhammad Feros
+          Python agent and full pipeline: <a className="underline" href={REPO} target="_blank" rel="noreferrer">github.com/Nseconds/trend-to-shorts</a> · built by Muhammad Feros
         </footer>
       </main>
     </div>

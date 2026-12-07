@@ -499,10 +499,10 @@ export const WaiterCall: React.FC = () => {
         </section>
 
         <footer className="pt-4 pb-10 text-center font-mono text-[11px] text-ink/60 space-y-1">
-          <div>For real CCTV (RTSP cameras, a TV in the kitchen, webhooks), see the Python version in the repo: projects/waiter-call-vision.</div>
+          <div>For real CCTV (RTSP cameras, a TV in the kitchen, webhooks), see the Python version in the cctv/ folder of the repo.</div>
           <div>
-            Built by <a href="/" className="underline">Muhammad Feros</a> · pose model: Ultralytics YOLOv8n-pose (AGPL-3.0) ·{' '}
-            <a href="https://github.com/Nseconds/portfolia/tree/main/projects/waiter-call-vision" target="_blank" rel="noopener noreferrer" className="underline">source code</a>
+            Built by <a href="https://mhdferos.vercel.app/" className="underline">Muhammad Feros</a> · pose model: Ultralytics YOLOv8n-pose (AGPL-3.0) ·{' '}
+            <a href="https://github.com/Nseconds/waiter-call-vision" target="_blank" rel="noopener noreferrer" className="underline">source code</a>
           </div>
         </footer>
       </main>
