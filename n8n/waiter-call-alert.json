@@ -1,0 +1,58 @@
+{
+  "name": "Waiter Call Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "waiter-call",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "name": "Alert from camera",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b1",
+      "webhookId": "waiter-call"
+    },
+    {
+      "parameters": {
+        "sendTo": "muhammadferosfazal@gmail.com",
+        "subject": "=🔔 Table {{ $json.body.table }}: {{ $json.body.event === 'call' ? 'guest is calling a waiter' : 'waiting too long' }}",
+        "emailType": "text",
+        "message": "={{ $json.body.message }}\nTime: {{ $now.setZone('Asia/Kolkata').toFormat('HH:mm:ss') }}\n\nSent by Waiter Call Vision (github.com/Nseconds/waiter-call-vision)",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "name": "Notify staff",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        0
+      ],
+      "id": "b2"
+    }
+  ],
+  "connections": {
+    "Alert from camera": {
+      "main": [
+        [
+          {
+            "node": "Notify staff",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  }
+}

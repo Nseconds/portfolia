@@ -1,0 +1,112 @@
+{
+  "name": "Daily AI Job Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "name": "Every day 8:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a1"
+    },
+    {
+      "parameters": {
+        "url": "https://mhdferos.vercel.app/api/jobs?role=AI%20Engineer&location=any&skills=Python%2CSQL%2CLLM%2CMachine%20Learning%2CLangChain%2CDocker%2CReact%2CMySQL%2CPandas%2CScikit-learn%2CXGBoost%2CFlask%2CREST%20APIs%2CComputer%20Vision%2CRAG",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "name": "Job-Finder API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        0
+      ],
+      "id": "a2"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Keep only strong, fresh matches we haven't emailed before, then build one HTML email.\nconst MIN_SCORE = 55;      // 0-100 fit score from the Job-Finder\nconst MAX_AGE_DAYS = 4;    // ignore older postings\nconst data = $input.first().json;\nconst store = $getWorkflowStaticData('global');   // remembers sent job IDs between runs\nconst seen = new Set(store.seen || []);\nconst now = Date.now();\nconst esc = (s) => String(s ?? '').replace(/[&<>\"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;' }[c]));\n\nconst fresh = (data.jobs || []).filter((j) =>\n  j.score >= MIN_SCORE &&\n  !seen.has(j.id) &&\n  (!j.posted || now - new Date(j.posted).getTime() < MAX_AGE_DAYS * 864e5));\n\nif (!fresh.length) return [];   // nothing new: stop quietly, no email\n\nfresh.forEach((j) => seen.add(j.id));\nstore.seen = [...seen].slice(-500);\n\nconst rows = fresh.slice(0, 10).map((j) => `\n  <tr>\n    <td style=\"padding:8px;font:bold 18px sans-serif;color:${j.score >= 70 ? '#2E9E6A' : '#F2A541'}\">${j.score}</td>\n    <td style=\"padding:8px;font:14px sans-serif\">\n      <a href=\"${esc(j.url)}\" style=\"font-weight:bold;color:#2E5EAA\">${esc(j.title)}</a><br>\n      <span style=\"color:#52606D\">${esc(j.company)} · ${esc(j.location)}${j.remote ? ' · remote' : ''}${j.salary ? ' · ' + esc(j.salary) : ''}</span>\n    </td>\n    <td style=\"padding:8px;font:12px sans-serif;color:#52606D\">\n      ✔ ${esc((j.matched || []).join(', ') || '-')}<br>✘ ${esc((j.missing || []).slice(0, 5).join(', ') || '-')}\n    </td>\n  </tr>`).join('');\n\nconst html = `<h2 style=\"font-family:sans-serif\">${fresh.length} new job match${fresh.length > 1 ? 'es' : ''} for you</h2>\n<table style=\"border-collapse:collapse\">${rows}</table>\n<p style=\"font:12px sans-serif;color:#7B8794\">Score = 55% skill fit + 35% title fit + 10% freshness. ✔ skills you have, ✘ skills to learn.\nFull search: <a href=\"https://mhdferos.vercel.app/jobs/\">mhdferos.vercel.app/jobs</a></p>`;\n\nreturn [{ json: { subject: `${fresh.length} new AI job match${fresh.length > 1 ? 'es' : ''} (top score ${Math.max(...fresh.map((j) => j.score))})`, html } }];"
+      },
+      "name": "New strong matches",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "a3"
+    },
+    {
+      "parameters": {
+        "sendTo": "muhammadferosfazal@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "name": "Email me",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        0
+      ],
+      "id": "a4"
+    }
+  ],
+  "connections": {
+    "Every day 8:00": {
+      "main": [
+        [
+          {
+            "node": "Job-Finder API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job-Finder API": {
+      "main": [
+        [
+          {
+            "node": "New strong matches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New strong matches": {
+      "main": [
+        [
+          {
+            "node": "Email me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata"
+  }
+}
