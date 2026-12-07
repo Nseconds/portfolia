@@ -147,6 +147,6 @@ export const LESSONS_DATA = [
 // Certificates, courses, workshops and events. Feros adds new ones here.
 // Only real items with real dates. "link" can point to the certificate.
 export const CERTIFICATES_DATA: { title: string; issuer: string; date: string; kind: 'certificate' | 'workshop' | 'event' | 'course'; link?: string }[] = [
-  { title: 'Building Products with AI (workshop)', issuer: 'Offenso Tech School · Palarivattam, Kochi', date: 'Nov 2026', kind: 'workshop', link: '/certificates/offenso-building-products-with-ai.jpg' },
+  { title: 'Building Products with AI (workshop)', issuer: 'Offenso Tech School · Palarivattam, Kochi', date: 'Nov 2026', kind: 'workshop', link: '/certificates/offenso-building-products-with-ai.html' },
   { title: 'IBM Data Science Professional Certificate', issuer: 'IBM · Coursera', date: 'Jul 2024 – Feb 2025', kind: 'certificate' },
 ];
