@@ -45,3 +45,6 @@ Upload a resume and get live, scored job matches. Live at **[mhdferos.vercel.app
 **Optional environment variables (Vercel):** `GEMINI_API_KEY`, `GROQ_API_KEY`, `ANTHROPIC_API_KEY`, `ADZUNA_APP_ID`, `ADZUNA_APP_KEY`, `JOOBLE_API_KEY`. Paid models give better extraction and notes; the free path works without any of them.
 
 LinkedIn, Naukri and Indeed are deliberately not scraped: their terms forbid it.
+
+## License
+MIT. See [LICENSE](LICENSE).
