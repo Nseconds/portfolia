@@ -9,7 +9,8 @@ I'm an AI/ML Engineer at Synosys Technologies (Kozhikode, India), building AI sy
 - **SynoHub**: a local LLM (Qwen2.5-3B on Ollama) turns unstructured service requests into structured tickets, with fuzzy customer entity resolution.
 - **Fleet Intelligence**: Python/MySQL ETL over 6.7M+ GPS records from 360+ vehicles, DBSCAN stopping hubs and XGBoost/LightGBM presence models.
 - **WhatsApp Automation** and document generation.
-- **The Lab**: upcoming live demos (a portfolio RAG assistant, a SQL analyst agent, a fleet agent on synthetic GPS data, and a restaurant "waiter call" vision system).
+- **Virtual Feros**: a RAG chat assistant that answers from my public project docs with citations ([portfolio-rag](https://github.com/Nseconds/portfolio-rag)).
+- **The Lab**: upcoming live demos (a SQL analyst agent, a fleet agent on synthetic GPS data, and a restaurant "waiter call" vision system).
 
 Work done at Synosys is described only. No client data or company code is published here. Public demos use synthetic data.
 

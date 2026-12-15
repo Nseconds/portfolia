@@ -3,7 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Send, X, Sparkles } from 'lucide-react';
 import portrait from '../assets/images/feros_portrait.webp';
 
-type Msg = { role: 'user' | 'assistant'; content: string };
+type Source = { n: number; repo: string; path: string; heading: string; url: string };
+type Msg = { role: 'user' | 'assistant'; content: string; sources?: Source[] };
 
 const SUGGESTIONS = [
   'What did Feros build at Synosys?',
@@ -16,7 +17,7 @@ const SUGGESTIONS = [
 const GREETING: Msg = {
   role: 'assistant',
   content:
-    "Hi! I'm Virtual Feros, an AI assistant trained only on Feros's real profile. Ask me about his work, projects or skills.",
+    "Hi! I'm Virtual Feros, an AI assistant. I answer only from Feros's real profile and project docs, and I show my sources. Ask about his work, projects or skills.",
 };
 
 export const VirtualFeros: React.FC = () => {
@@ -41,10 +42,13 @@ export const VirtualFeros: React.FC = () => {
       const r = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ messages: next.filter((m) => m !== GREETING) }),
+        body: JSON.stringify({ messages: next.filter((m) => m !== GREETING).map(({ role, content }) => ({ role, content })) }),
       });
       const data = await r.json().catch(() => ({}));
-      setMessages([...next, { role: 'assistant', content: data.reply ?? data.error ?? 'Something went wrong.' }]);
+      setMessages([
+        ...next,
+        { role: 'assistant', content: data.reply ?? data.error ?? 'Something went wrong.', sources: Array.isArray(data.sources) ? data.sources : [] },
+      ]);
     } catch {
       setMessages([...next, { role: 'assistant', content: 'I could not reach the server. Please try again.' }]);
     } finally {
@@ -87,7 +91,7 @@ export const VirtualFeros: React.FC = () => {
               <div className="flex-1 min-w-0">
                 <div className="font-sans font-black uppercase text-ink leading-tight">Virtual Feros</div>
                 <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink/70 flex items-center gap-1">
-                  <Sparkles className="w-3 h-3" /> AI assistant · answers from his real profile
+                  <Sparkles className="w-3 h-3" /> AI assistant · answers cite his project docs
                 </div>
               </div>
               <button onClick={() => setOpen(false)} aria-label="Close chat" className="text-ink hover:rotate-90 transition-transform">
@@ -105,6 +109,23 @@ export const VirtualFeros: React.FC = () => {
                     }`}
                   >
                     {m.content}
+                    {!!m.sources?.length && (
+                      <div className="mt-2 pt-2 border-t border-ink/20 space-y-0.5">
+                        {m.sources.map((s) => (
+                          <a
+                            key={s.n}
+                            href={s.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="block font-mono text-[10px] text-ink/70 hover:text-ink underline truncate"
+                            title={`${s.repo}/${s.path}${s.heading ? ' > ' + s.heading : ''}`}
+                          >
+                            [{s.n}] {s.repo === 'profile' ? 'Profile' : s.repo}
+                            {s.heading ? ` · ${s.heading.split(' > ').pop()}` : ''}
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
