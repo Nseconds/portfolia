@@ -6,8 +6,8 @@
 type Msg = { role: 'user' | 'assistant'; content: string };
 
 async function gemini(system: string, messages: Msg[], key: string, json: boolean) {
-  // Newest model first, then a lighter fallback; retry on overload (503) and rate limits (429).
-  const models = [...new Set([process.env.GEMINI_MODEL || 'gemini-3.8-flash', 'gemini-3.5-flash-lite'])];
+  // Fast Flash-Lite first, then 3.8 Flash as a fallback; retry on overload (503) and rate limits (429).
+  const models = [...new Set([process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite', 'gemini-3.8-flash'])];
   let last = '';
   for (const model of models) {
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -19,7 +19,7 @@ async function gemini(system: string, messages: Msg[], key: string, json: boolea
           contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
           generationConfig: { maxOutputTokens: 1500, temperature: 0.2, thinkingConfig: { thinkingLevel: 'low' }, ...(json ? { responseMimeType: 'application/json' } : {}) },
         }),
-        signal: AbortSignal.timeout(25_000),
+        signal: AbortSignal.timeout(20_000),
       }).catch((e) => ({ ok: false, status: 504, text: async () => String(e), json: async () => ({}) }) as unknown as Response);
       if (r.ok) {
         const d = await r.json();
