@@ -17,15 +17,16 @@ async function gemini(system: string, messages: Msg[], key: string, json: boolea
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
           contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
-          generationConfig: { maxOutputTokens: 1200, temperature: 0.2, ...(json ? { responseMimeType: 'application/json' } : {}) },
+          generationConfig: { maxOutputTokens: 1500, temperature: 0.2, thinkingConfig: { thinkingLevel: 'low' }, ...(json ? { responseMimeType: 'application/json' } : {}) },
         }),
-      });
+        signal: AbortSignal.timeout(25_000),
+      }).catch((e) => ({ ok: false, status: 504, text: async () => String(e), json: async () => ({}) }) as unknown as Response);
       if (r.ok) {
         const d = await r.json();
         return d.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('') ?? '';
       }
       last = `gemini ${model} ${r.status}`;
-      if (![429, 500, 503].includes(r.status)) break;
+      if (![429, 500, 503, 504].includes(r.status)) break;
       await new Promise((ok) => setTimeout(ok, 800 * (attempt + 1)));
     }
   }
