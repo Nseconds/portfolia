@@ -6,19 +6,30 @@
 type Msg = { role: 'user' | 'assistant'; content: string };
 
 async function gemini(system: string, messages: Msg[], key: string, json: boolean) {
-  const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: system }] },
-      contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
-      generationConfig: { maxOutputTokens: 1200, temperature: 0.2, ...(json ? { responseMimeType: 'application/json' } : {}) },
-    }),
-  });
-  if (!r.ok) throw new Error(`gemini ${r.status}`);
-  const d = await r.json();
-  return d.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('') ?? '';
+  // Newest model first, then a lighter fallback; retry on overload (503) and rate limits (429).
+  const models = [...new Set([process.env.GEMINI_MODEL || 'gemini-3.8-flash', 'gemini-3.5-flash-lite'])];
+  let last = '';
+  for (const model of models) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+          generationConfig: { maxOutputTokens: 1200, temperature: 0.2, ...(json ? { responseMimeType: 'application/json' } : {}) },
+        }),
+      });
+      if (r.ok) {
+        const d = await r.json();
+        return d.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('') ?? '';
+      }
+      last = `gemini ${model} ${r.status}`;
+      if (![429, 500, 503].includes(r.status)) break;
+      await new Promise((ok) => setTimeout(ok, 800 * (attempt + 1)));
+    }
+  }
+  throw new Error(last);
 }
 
 async function groq(system: string, messages: Msg[], key: string, json: boolean) {
