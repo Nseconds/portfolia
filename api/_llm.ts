@@ -6,7 +6,7 @@
 type Msg = { role: 'user' | 'assistant'; content: string };
 
 async function gemini(system: string, messages: Msg[], key: string, json: boolean) {
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
