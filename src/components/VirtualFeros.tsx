@@ -47,7 +47,7 @@ export const VirtualFeros: React.FC = () => {
       const data = await r.json().catch(() => ({}));
       setMessages([
         ...next,
-        { role: 'assistant', content: data.reply ?? data.error ?? 'Something went wrong.', sources: Array.isArray(data.sources) ? data.sources : [] },
+        { role: 'assistant', content: String(data.reply ?? data.error ?? 'Something went wrong.').replace(/\*\*(.+?)\*\*/g, '$1'), sources: Array.isArray(data.sources) ? data.sources : [] },
       ]);
     } catch {
       setMessages([...next, { role: 'assistant', content: 'I could not reach the server. Please try again.' }]);
