@@ -1,11 +1,9 @@
 import {
   siPython, siMysql, siPandas, siNumpy, siScikitlearn, siTensorflow, siOpencv,
-  siPytorch, siFlask, siStreamlit, siNodedotjs, siExpress, siReact, siTypescript,
+  siPytorch, siFlask, siStreamlit, siNodedotjs, siExpress, siTypescript,
   siTailwindcss, siVite, siGit, siGithub, siVercel, siOllama, siJupyter,
   siHuggingface, siClaude, siGooglegemini, siWhatsapp, siLeaflet,
-  siN8n, siLangchain, siDocker, siSupabase, siFastapi, siPostgresql,
-  siGooglecloud, siKubernetes, siGithubactions, siMlflow,
-} from 'simple-icons';
+  siN8n, siLangchain, siDocker, siFastapi, siGithubactions, } from 'simple-icons';
 
 // Only tools Feros has really used. Each one says where, so an interviewer
 // can ask about it and get a real answer.
@@ -33,9 +31,10 @@ export const TOOLS: Tool[] = [
   { name: 'Hugging Face', group: 'ai', usedIn: 'Models & Transformers (video summarization)', ...i(siHuggingface) },
   { name: 'Higgsfield', group: 'ai', usedIn: 'AI video generation', mono: 'HF', hex: '7C3AED' },
   { name: 'WhatsApp', group: 'ai', usedIn: 'AI workflow automation at Synosys', ...i(siWhatsapp) },
-  { name: 'n8n', group: 'ai', usedIn: 'AI workflow automation: on my build list', learning: true, ...i(siN8n) },
-  { name: 'LangChain', group: 'ai', usedIn: 'LLM apps & RAG pipelines: on my build list', learning: true, ...i(siLangchain) },
-  { name: 'LangGraph', group: 'ai', usedIn: 'Stateful AI agents: on my build list', learning: true, mono: 'LG', hex: '1C3C3C' },
+  { name: 'n8n', group: 'ai', usedIn: 'Job-Hunt Copilot, Waiter Call Vision alerts and reports', ...i(siN8n) },
+  { name: 'LangChain', group: 'ai', usedIn: 'Service Copilot: tools, documents, embeddings', ...i(siLangchain) },
+  { name: 'LangGraph', group: 'ai', usedIn: 'Service Copilot agent graph (route, RAG, tools)', mono: 'LG', hex: '1C3C3C' },
+  { name: 'Pinecone', group: 'ai', usedIn: 'Vector database for the Service Copilot', mono: 'PC', hex: '1B17F5' },
 
   // ML & data
   { name: 'Python', group: 'ml', usedIn: 'Fleet ETL, eval harness, every ML project', ...i(siPython) },
@@ -49,29 +48,22 @@ export const TOOLS: Tool[] = [
   { name: 'Leaflet', group: 'ml', usedIn: '11 Folium/Leaflet fleet maps', ...i(siLeaflet) },
   { name: 'Jupyter', group: 'ml', usedIn: 'Experiments & EDA', ...i(siJupyter) },
   { name: 'Streamlit', group: 'ml', usedIn: 'Attrition dashboard', ...i(siStreamlit) },
-  { name: 'Power BI', group: 'ml', usedIn: 'BI dashboards: next on my build list', mono: 'BI', hex: 'C99A06', learning: true },
-  { name: 'Tableau', group: 'ml', usedIn: 'Data storytelling: next on my build list', mono: 'TB', hex: 'E97627', learning: true },
+  { name: 'Power BI', group: 'ml', usedIn: 'Netflix and Delivery Late-Risk reports', mono: 'BI', hex: 'C99A06' },
 
   // Build & ship
   { name: 'Flask', group: 'build', usedIn: 'Tomato & house-price web apps', ...i(siFlask) },
   { name: 'Node.js', group: 'build', usedIn: 'SynoHub REST backend', ...i(siNodedotjs) },
   { name: 'Express', group: 'build', usedIn: 'SynoHub ticket & auth APIs', ...i(siExpress) },
-  { name: 'React', group: 'build', usedIn: 'SynoHub dashboard, this site', learning: true, ...i(siReact) },
-  { name: 'TypeScript', group: 'build', usedIn: 'This site', learning: true, ...i(siTypescript) },
+  { name: 'TypeScript', group: 'build', usedIn: 'SQL Analyst Agent, Virtual Feros API', ...i(siTypescript) },
   { name: 'Tailwind', group: 'build', usedIn: 'This site, SynoHub UI', ...i(siTailwindcss) },
   { name: 'Vite', group: 'build', usedIn: 'This site', ...i(siVite) },
   { name: 'Git', group: 'build', usedIn: 'Every project', ...i(siGit) },
   { name: 'GitHub', group: 'build', usedIn: 'github.com/Nseconds', ...i(siGithub) },
   { name: 'Vercel', group: 'build', usedIn: 'Hosts this portfolio + Virtual Feros API', ...i(siVercel) },
-  { name: 'Supabase', group: 'build', usedIn: 'Database for upcoming demos', learning: true, ...i(siSupabase) },
-  { name: 'FastAPI', group: 'build', usedIn: 'Python APIs for agent demos: on my build list', learning: true, ...i(siFastapi) },
-  { name: 'PostgreSQL', group: 'build', usedIn: 'SQL agent demo: on my build list', learning: true, ...i(siPostgresql) },
-  { name: 'Docker', group: 'build', usedIn: 'Packaging AI services: on my build list', learning: true, ...i(siDocker) },
-  { name: 'AWS', group: 'build', usedIn: 'Cloud deployment of AI services: on my build list', learning: true, mono: 'AWS', hex: 'E68A00' },
-  { name: 'Google Cloud', group: 'build', usedIn: 'Cloud AI & hosting: on my build list', learning: true, ...i(siGooglecloud) },
-  { name: 'Kubernetes', group: 'build', usedIn: 'Scaling containers: on my build list', learning: true, ...i(siKubernetes) },
-  { name: 'GitHub Actions', group: 'build', usedIn: 'CI/CD for every project: on my build list', learning: true, ...i(siGithubactions) },
-  { name: 'MLflow', group: 'ml', usedIn: 'Experiment tracking & MLOps: on my build list', learning: true, ...i(siMlflow) },
+  { name: 'FastAPI', group: 'build', usedIn: 'Service Copilot and JARVIS APIs', ...i(siFastapi) },
+  { name: 'Docker', group: 'build', usedIn: 'Service Copilot image, built and started in CI', ...i(siDocker) },
+  { name: 'AWS', group: 'build', usedIn: 'Lambda, ECR, API Gateway, S3 for AI services', mono: 'AWS', hex: 'E68A00' },
+  { name: 'GitHub Actions', group: 'build', usedIn: 'CI: tests + Docker build for Waiter Call Vision', ...i(siGithubactions) },
 ];
 
 export const TOOL_GROUPS: { id: 'all' | ToolGroup; label: string }[] = [

@@ -44,8 +44,9 @@ export const SKILLS_DATA: SkillCategory[] = [
       "Ollama · Qwen2.5",
       "Structured JSON Extraction",
       "Intent Classification",
-      "RAG",
-      "LLM Evaluation"
+      "RAG · Pinecone",
+      "LangChain · LangGraph Agents",
+      "LLM Evaluation · Token Tracking"
     ]
   },
   {
@@ -69,7 +70,8 @@ export const SKILLS_DATA: SkillCategory[] = [
       "pandas · NumPy",
       "ETL Pipelines",
       "Flask",
-      "Node.js / Express · WebSockets"
+      "Node.js / Express · WebSockets",
+      "FastAPI · Docker"
     ]
   },
   {
@@ -77,7 +79,7 @@ export const SKILLS_DATA: SkillCategory[] = [
     accentColor: "border-crayon-cyan bg-crayon-cyan/20",
     skills: [
       "HTML · CSS",
-      "React · TypeScript",
+      "TypeScript",
       "Tailwind CSS",
       "Git & GitHub",
       "Vercel",
@@ -120,7 +122,11 @@ export const SKILL_USAGE: Record<string, string> = {
   "Flask": "Tomato & house-price apps",
   "Node.js / Express · WebSockets": "SynoHub REST APIs + real-time sync",
   "HTML · CSS": "Web foundations",
-  "React · TypeScript": "SynoHub dashboard, this portfolio",
+  "TypeScript": "SQL Analyst Agent, Virtual Feros API",
+  "RAG · Pinecone": "Virtual Feros RAG; Service Copilot on Pinecone",
+  "LangChain · LangGraph Agents": "Service Copilot: route, grade, rewrite, tools",
+  "LLM Evaluation · Token Tracking": "Eval sets with Recall@1/MRR; tokens and cost per answer",
+  "FastAPI · Docker": "Service Copilot and JARVIS APIs, Docker image in CI",
   "Tailwind CSS": "This portfolio",
   "Git & GitHub": "github.com/Nseconds",
   "Vercel": "Hosts this site",
