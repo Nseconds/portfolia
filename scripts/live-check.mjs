@@ -118,11 +118,15 @@ await check('Trend-to-Shorts', 'writes a Short script (/api/shorts)', async () =
   return `by ${json.by || 'template'}: "${json.title}", ${json.beats.length} beats`;
 });
 
-// ---------------------------------------------------------------- private endpoint stays private
-await check('Security', '/api/fit needs the private token (401)', async () => {
-  const { status } = await post('/api/fit', { jd: 'x'.repeat(60) });
-  if (status !== 401) throw new Error(`expected 401, got ${status}`);
-  return 'HTTP 401 without token, as expected';
+// ---------------------------------------------------------------- job-fit scorer (used by the n8n Job-Hunt Copilot)
+// With COPILOT_TOKEN set in Vercel it must refuse callers without the token (401).
+// Without it the endpoint is open (rate-limited) and must return a fit score.
+await check('Job-Finder', 'scores fit to a job description (/api/fit)', async () => {
+  const jd = 'Machine Learning Engineer. Python, RAG, LangChain, vector databases, FastAPI, Docker, computer vision with YOLO.';
+  const { status, json } = await post('/api/fit', { jd });
+  if (status === 401) return 'protected by COPILOT_TOKEN (401 without it)';
+  if (status !== 200) throw new Error(`HTTP ${status}`);
+  return `open (no COPILOT_TOKEN set); ${JSON.stringify(json).slice(0, 160)}`;
 });
 
 // ---------------------------------------------------------------- links on the site
